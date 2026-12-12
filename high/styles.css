@@ -130,36 +130,9 @@ main:focus { outline: none; }
   max-width: 760px;
   margin: 0 auto;
   min-height: 100vh;
+  padding-top: env(safe-area-inset-top);
   padding-bottom: calc(92px + env(safe-area-inset-bottom));
   overflow-x: clip;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: calc(18px + env(safe-area-inset-top)) 20px 14px;
-  background: linear-gradient(to bottom, rgba(248,251,254,0.74), rgba(248,251,254,0));
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  box-shadow: 0 8px 17px rgba(36, 74, 124, 0.20);
-}
-
-.brand h1 {
-  margin: 1px 0 0;
-  font-size: 21px;
-  letter-spacing: 0.02em;
 }
 
 .eyebrow {
@@ -189,7 +162,7 @@ main:focus { outline: none; }
 main {
   width: 100%;
   min-width: 0;
-  padding: 0 15px;
+  padding: 12px 15px 0;
   overflow-x: clip;
   view-transition-name: app-main;
 }
@@ -2249,7 +2222,6 @@ main {
 
 @media (min-width: 700px) {
   main { padding-inline: 24px; }
-  .topbar { padding-inline: 28px; }
   .panel { padding: 23px; }
   .plan-card { padding: 17px 20px; }
 }

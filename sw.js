@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-calculus-coach-v22";
+const CACHE_NAME = "my-calculus-coach-v23";
 const CACHE_PREFIX = "my-calculus-coach-";
 const NETWORK_TIMEOUT_MS = 4500;
 const CORE_ASSETS = new Set([

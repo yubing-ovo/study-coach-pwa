@@ -10,24 +10,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="数分教练">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="manifest" href="manifest.webmanifest?v=22">
-  <link rel="stylesheet" href="vendor/katex/katex.min.css?v=22">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="manifest" href="manifest.webmanifest?v=23">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=23">
   <title>我的数分教练</title>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">跳到主要内容</a>
   <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <img src="icons/icon-192.png" alt="" class="brand-icon">
-        <div>
-          <p class="eyebrow">第 5—7 章 · 12 月冲刺</p>
-          <h1>我的数分教练</h1>
-        </div>
-      </div>
-      <button id="installButton" class="icon-button hidden" type="button" aria-label="安装应用到桌面" title="安装应用到桌面">↓</button>
-    </header>
     <div id="networkStatus" class="network-status" role="status" aria-live="polite" hidden>
       离线模式 · 已缓存内容仍可查看
     </div>
@@ -306,6 +296,7 @@
           </div>
           <p>学习记录只保存在这台手机。建议每周末导出一次备份。</p>
           <div class="stack-actions">
+            <button id="installButton" class="secondary-button hidden" type="button">安装到桌面</button>
             <button id="exportDataButton" class="secondary-button" type="button">导出学习记录</button>
             <label class="import-label">
               导入学习记录
@@ -336,13 +327,13 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="data.js?v=22"></script>
-  <script src="content.js?v=22"></script>
-  <script src="reinforce.js?v=22"></script>
-  <script src="frameworks.js?v=22"></script>
-  <script src="theorems.js?v=22"></script>
-  <script src="vendor/katex/katex.min.js?v=22"></script>
-  <script src="vendor/katex/contrib/auto-render.min.js?v=22"></script>
-  <script src="app.js?v=22"></script>
+  <script src="data.js?v=23"></script>
+  <script src="content.js?v=23"></script>
+  <script src="reinforce.js?v=23"></script>
+  <script src="frameworks.js?v=23"></script>
+  <script src="theorems.js?v=23"></script>
+  <script src="vendor/katex/katex.min.js?v=23"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js?v=23"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>
