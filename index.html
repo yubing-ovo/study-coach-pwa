@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#244a7c">
+  <meta name="description" content="专属于我的工科数学分析第 5—7 章学习、进度、提醒与睡前复盘工具。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="数分教练">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest?v=22">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=22">
+  <title>我的数分教练</title>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" class="brand-icon">
+        <div>
+          <p class="eyebrow">第 5—7 章 · 12 月冲刺</p>
+          <h1>我的数分教练</h1>
+        </div>
+      </div>
+      <button id="installButton" class="icon-button hidden" type="button" aria-label="安装应用到桌面" title="安装应用到桌面">↓</button>
+    </header>
+    <div id="networkStatus" class="network-status" role="status" aria-live="polite" hidden>
+      离线模式 · 已缓存内容仍可查看
+    </div>
+
+    <main id="mainContent" tabindex="-1">
+      <section id="todayView" class="view active">
+        <div class="date-switcher">
+          <button id="prevDay" class="round-button" type="button" aria-label="前一天">‹</button>
+          <div>
+            <p id="dateLabel" class="date-label"></p>
+            <p id="weekdayLabel" class="subtle"></p>
+          </div>
+          <button id="nextDay" class="round-button" type="button" aria-label="后一天">›</button>
+        </div>
+
+        <article class="hero-card">
+          <div class="hero-copy">
+            <div class="chips">
+              <span id="dayIdChip" class="chip"></span>
+              <span id="loadChip" class="chip"></span>
+              <span id="minutesChip" class="chip"></span>
+            </div>
+            <p id="chapterName" class="eyebrow light"></p>
+            <h2 id="dayTitle"></h2>
+            <p id="dayGoal" class="hero-goal"></p>
+            <div class="hero-status" aria-live="polite">
+              <span class="hero-status-dot" aria-hidden="true"></span>
+              <span id="heroStatus">从今天的第一个小步骤开始</span>
+            </div>
+          </div>
+          <div id="dayRing" class="progress-ring" role="progressbar" aria-label="今日完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-ring-inner">
+              <strong id="dayPercent">0%</strong>
+              <span>完成度</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="panel today-brief">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">TODAY'S FOCUS</p>
+              <h3>今天最重要的事</h3>
+            </div>
+            <span class="chip warm">先理解，再刷题</span>
+          </div>
+          <div id="todayFocus" class="focus-grid"></div>
+          <div id="todayMustKnow" class="must-know"></div>
+          <div class="today-study-actions">
+            <button id="openTodayLessonButton" class="primary-button" type="button">查看今日讲义</button>
+            <button id="openTodayReviewButton" class="secondary-button" type="button">打开睡前复习</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TODAY'S PATH</p>
+              <h3>今天的学习路径</h3>
+            </div>
+            <span id="taskCount" class="subtle" aria-live="polite"></span>
+          </div>
+          <div id="taskList" class="task-list"></div>
+        </section>
+
+        <section class="panel homework-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">HOMEWORK</p>
+              <h3>今日作业</h3>
+            </div>
+          </div>
+          <p id="homeworkText"></p>
+          <p class="hint">原则：先写第一步，再让教练检查；不直接跳到完整答案。</p>
+        </section>
+
+        <section class="panel warning-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">WATCH OUT</p>
+              <h3>今日易错提醒</h3>
+            </div>
+          </div>
+          <p id="todayWarning"></p>
+        </section>
+
+      </section>
+
+      <section id="progressView" class="view">
+        <section class="panel overview-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h3>整体进度</h3>
+            </div>
+            <span id="streakText" class="chip warm"></span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>完成任务</span>
+              <strong id="completedTasks">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>总任务</span>
+              <strong id="totalTaskCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>已打卡天</span>
+              <strong id="checkedDays">0</strong>
+            </div>
+          </div>
+          <div class="overall-bar">
+            <div class="bar-label">
+              <span>总进度</span>
+              <strong id="overallPercent">0%</strong>
+            </div>
+            <div class="bar-track"><span id="overallBar"></span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CHAPTERS</p>
+              <h3>章节掌握进度</h3>
+            </div>
+          </div>
+          <div id="chapterProgress" class="chapter-progress"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LAST 7 DAYS</p>
+              <h3>最近完成情况</h3>
+            </div>
+          </div>
+          <div id="weekBars" class="week-bars"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">NEXT STEP</p>
+              <h3>下一项任务</h3>
+            </div>
+          </div>
+          <p id="nextTaskText" class="next-task">所有今日任务已完成，去做睡前复盘。</p>
+        </section>
+      </section>
+
+      <section id="lessonView" class="view">
+        <div class="lesson-toolbar">
+          <button id="lessonPrevDay" class="round-button" type="button" aria-label="前一天">‹</button>
+          <div>
+            <p id="lessonDateLabel" class="date-label"></p>
+            <p id="lessonTitleLabel" class="subtle"></p>
+          </div>
+          <button id="lessonNextDay" class="round-button" type="button" aria-label="后一天">›</button>
+        </div>
+        <div class="lesson-tabs" role="tablist" aria-label="讲义内容">
+          <button id="lessonTabLecture" class="lesson-tab active" data-lesson-mode="lecture" type="button" role="tab" aria-selected="true" aria-controls="lessonContent">今日讲义</button>
+          <button id="lessonTabReview" class="lesson-tab" data-lesson-mode="review" type="button" role="tab" aria-selected="false" aria-controls="lessonContent" tabindex="-1">睡前复习</button>
+        </div>
+        <article id="lessonContent" class="lesson-article" role="tabpanel" aria-labelledby="lessonTabLecture" tabindex="0"></article>
+      </section>
+
+      <section id="reinforcementView" class="view">
+        <section class="panel intro-panel">
+          <p class="eyebrow">REINFORCEMENT</p>
+          <h2>巩固中心</h2>
+          <p>这里集中放你问过的题目、出错步骤和需要再次抽查的知识点。每天先看未掌握项。</p>
+        </section>
+        <div class="reinforce-switch" role="tablist" aria-label="巩固内容">
+          <button id="reinforceTabItems" class="reinforce-mode active" data-reinforce-mode="items" type="button" role="tab" aria-selected="true" aria-controls="reinforceItemsPanel">需要巩固</button>
+          <button id="reinforceTabMaps" class="reinforce-mode" data-reinforce-mode="maps" type="button" role="tab" aria-selected="false" aria-controls="reinforceMapsPanel" tabindex="-1">思维框架</button>
+          <button id="reinforceTabTheorems" class="reinforce-mode" data-reinforce-mode="theorems" type="button" role="tab" aria-selected="false" aria-controls="reinforceTheoremsPanel" tabindex="-1">定理梳理</button>
+        </div>
+        <div id="reinforceItemsPanel" role="tabpanel" aria-labelledby="reinforceTabItems">
+          <div id="reinforcementList" class="reinforcement-list"></div>
+        </div>
+        <div id="reinforceMapsPanel" role="tabpanel" aria-labelledby="reinforceTabMaps" hidden>
+          <div id="mindMapTabs" class="mindmap-tabs" role="tablist" aria-label="数分章节思维框架"></div>
+          <article id="mindMapContent" class="mindmap-content" role="tabpanel" tabindex="0"></article>
+        </div>
+        <div id="reinforceTheoremsPanel" role="tabpanel" aria-labelledby="reinforceTabTheorems" hidden>
+          <div id="theoremChapterTabs" class="mindmap-tabs" role="tablist" aria-label="数分章节定理梳理"></div>
+          <article id="theoremContent" class="theorem-content" role="tabpanel" tabindex="0"></article>
+        </div>
+      </section>
+
+      <section id="planView" class="view">
+        <section class="panel intro-panel">
+          <p class="eyebrow">DEC 11—20</p>
+          <h2>10 天数分收口路线</h2>
+          <p>12 月 20 日前完成第 5—7 章；21—22 日全部留给高代。点击日期即可切换学习内容。</p>
+        </section>
+        <div id="planList" class="plan-list"></div>
+        <button id="openSettingsButton" class="secondary-button wide-button" type="button">提醒与数据设置</button>
+      </section>
+
+      <section id="reviewView" class="view">
+        <section class="panel" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SLEEP REVIEW</p>
+              <h3>睡前 5 分钟复盘</h3>
+            </div>
+            <span id="reviewDate" class="chip"></span>
+          </div>
+          <form id="reviewForm" class="review-form">
+            <label>
+              <span>今天最清楚的一点</span>
+              <textarea id="reviewClear" rows="2" placeholder="例如：终于分清 Δy 与 dy。"></textarea>
+            </label>
+            <label>
+              <span>仍然含糊的一点</span>
+              <textarea id="reviewFuzzy" rows="2" placeholder="例如：复合函数的高阶微分。"></textarea>
+            </label>
+            <label>
+              <span>明天先补什么</span>
+              <textarea id="reviewNext" rows="2" placeholder="例如：先重做 5.1 第 4 题。"></textarea>
+            </label>
+            <label>
+              <span>今天自我感觉</span>
+              <div id="ratingOptions" class="rating-options" role="group" aria-label="自评掌握度">
+                <button type="button" data-rating="1" aria-label="掌握程度 1，很不熟" aria-pressed="false">1</button>
+                <button type="button" data-rating="2" aria-label="掌握程度 2，较不熟" aria-pressed="false">2</button>
+                <button type="button" data-rating="3" aria-label="掌握程度 3，一般" aria-pressed="false">3</button>
+                <button type="button" data-rating="4" aria-label="掌握程度 4，较熟练" aria-pressed="false">4</button>
+                <button type="button" data-rating="5" aria-label="掌握程度 5，很熟练" aria-pressed="false">5</button>
+              </div>
+            </label>
+            <button class="primary-button wide-button" type="submit">保存今天的复盘</button>
+          </form>
+          <p id="reviewSavedHint" class="saved-hint" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">REMINDERS</p>
+              <h3>提醒设置</h3>
+            </div>
+          </div>
+          <div class="reminder-grid">
+            <label>
+              <span>学习提醒</span>
+              <input id="studyTimeInput" type="time" value="19:30">
+            </label>
+            <label>
+              <span>睡前复盘提醒</span>
+              <input id="reviewTimeInput" type="time" value="22:15">
+            </label>
+          </div>
+          <label class="toggle-row">
+            <span>
+              <strong>应用内提醒</strong>
+              <small>应用打开时按设定时间通知</small>
+            </span>
+            <input id="notificationToggle" type="checkbox">
+          </label>
+          <div class="stack-actions">
+            <button id="enableNotificationsButton" class="secondary-button" type="button">开启通知权限</button>
+            <button id="calendarButton" class="secondary-button" type="button">导入手机日历提醒</button>
+          </div>
+          <p class="hint">手机浏览器通常不允许网页在完全关闭后自行定时通知。要关屏也能提醒，请用“导入手机日历提醒”，把 10 天任务加入系统日历。</p>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">DATA</p>
+              <h3>我的数据</h3>
+            </div>
+          </div>
+          <p>学习记录只保存在这台手机。建议每周末导出一次备份。</p>
+          <div class="stack-actions">
+            <button id="exportDataButton" class="secondary-button" type="button">导出学习记录</button>
+            <label class="import-label">
+              导入学习记录
+              <input id="importDataInput" type="file" accept="application/json">
+            </label>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-view="todayView" type="button" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">今</span><span>今日</span>
+      </button>
+      <button class="nav-item" data-view="lessonView" type="button">
+        <span class="nav-icon" aria-hidden="true">义</span><span>讲义</span>
+      </button>
+      <button class="nav-item" data-view="progressView" type="button">
+        <span class="nav-icon" aria-hidden="true">进</span><span>进度</span>
+      </button>
+      <button class="nav-item" data-view="reinforcementView" type="button">
+        <span class="nav-icon" aria-hidden="true">固</span><span>巩固</span>
+      </button>
+      <button class="nav-item" data-view="planView" type="button">
+        <span class="nav-icon" aria-hidden="true">程</span><span>日程</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js?v=22"></script>
+  <script src="content.js?v=22"></script>
+  <script src="reinforce.js?v=22"></script>
+  <script src="frameworks.js?v=22"></script>
+  <script src="theorems.js?v=22"></script>
+  <script src="vendor/katex/katex.min.js?v=22"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js?v=22"></script>
+  <script src="app.js?v=22"></script>
+</body>
+</html>

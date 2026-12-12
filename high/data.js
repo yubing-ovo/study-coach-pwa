@@ -1,0 +1,222 @@
+const studyPlan = [
+  {
+    date: "2026-12-11",
+    id: "HS1",
+    chapter: "hs6",
+    chapterName: "第 6 章 · 线性空间",
+    title: "集合、映射与线性空间",
+    load: "中",
+    minutes: 60,
+    goal: "先弄懂集合、映射和线性空间的公理化定义，知道为什么它们抽象。",
+    homework: "第十一次作业 3(1,3,7,8)：按定义判断线性空间。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 5, label: "回顾向量、矩阵和多项式：它们为什么都能做加法与数乘。" },
+      { id: "learn", type: "新学", minutes: 20, label: "集合、映射、单射、满射、双射与映射复合。" },
+      { id: "space", type: "新学", minutes: 15, label: "线性空间的定义、加法与数乘、零向量和负向量。" },
+      { id: "example", type: "例题", minutes: 12, label: "用具体数字验证 $P^2$ 为什么是线性空间。" },
+      { id: "check", type: "检查", minutes: 8, label: "不看笔记说出线性空间最关键的封闭性。" }
+    ]
+  },
+  {
+    date: "2026-12-12",
+    id: "轻复习",
+    chapter: "hs6",
+    chapterName: "第 6 章 · 线性空间",
+    title: "轻量复盘",
+    load: "轻",
+    minutes: 20,
+    goal: "不学新内容，只把映射概念和线性空间八条运算律理顺。",
+    homework: "无新任务；整理 D1 易错点。",
+    tasks: [
+      { id: "recall", type: "复习", minutes: 6, label: "区分单射、满射、双射。" },
+      { id: "axioms", type: "整理", minutes: 8, label: "把线性空间的八条运算律按“加法、数乘、混合”分类。" },
+      { id: "check", type: "检查", minutes: 6, label: "用一个具体例子说明抽象定义并不空洞。" }
+    ]
+  },
+  {
+    date: "2026-12-13",
+    id: "HS2",
+    chapter: "hs6",
+    chapterName: "第 6 章 · 线性空间",
+    title: "维数、基与坐标",
+    load: "高",
+    minutes: 70,
+    goal: "掌握线性相关、线性无关、基、维数和坐标，能够从定义出发判断。",
+    homework: "第十一次作业 8(2,3)、10：矩阵空间基与维数、向量组秩。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 8, label: "抽查线性空间定义和封闭性。" },
+      { id: "dependence", type: "新学", minutes: 20, label: "线性组合与线性相关性的定义。" },
+      { id: "basis", type: "新学", minutes: 15, label: "基、维数和坐标的相互关系。" },
+      { id: "practice", type: "练习", minutes: 17, label: "用具体向量组判断线性相关并求一组基。" },
+      { id: "check", type: "检查", minutes: 10, label: "复述：维数为什么与基的选择无关。" }
+    ]
+  },
+  {
+    date: "2026-12-14",
+    id: "HS3",
+    chapter: "hs6",
+    chapterName: "第 6 章 · 线性空间",
+    title: "基变换与坐标变换",
+    load: "中",
+    minutes: 55,
+    goal: "会写过渡矩阵，理解同一个向量在不同基下坐标的变化。",
+    homework: "第十一次作业 9(1,2)：过渡矩阵与坐标变换。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 6, label: "抽查基和坐标。" },
+      { id: "transition", type: "新学", minutes: 18, label: "基变换公式与过渡矩阵。" },
+      { id: "coordinates", type: "新学", minutes: 15, label: "坐标变换公式和矩阵乘法的对应。" },
+      { id: "practice", type: "练习", minutes: 11, label: "用二维具体基计算一次过渡矩阵。" },
+      { id: "check", type: "检查", minutes: 5, label: "说明基变了，向量本身没有变。" }
+    ]
+  },
+  {
+    date: "2026-12-15",
+    id: "HS4",
+    chapter: "hs6",
+    chapterName: "第 6 章 · 线性空间",
+    title: "线性子空间",
+    load: "中",
+    minutes: 55,
+    goal: "掌握判断非空子集是否为子空间的两条标准。",
+    homework: "第十一次作业 7(1)、13、15：子空间与生成空间。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 6, label: "回顾线性空间八条运算律。" },
+      { id: "definition", type: "新学", minutes: 16, label: "子空间定义与非空子集判定条件。" },
+      { id: "examples", type: "例题", minutes: 15, label: "判断平面直线、矩阵集合是否构成子空间。" },
+      { id: "practice", type: "练习", minutes: 13, label: "用封闭性排除错误选项。" },
+      { id: "check", type: "检查", minutes: 5, label: "写出子空间两步判定法。" }
+    ]
+  },
+  {
+    date: "2026-12-16",
+    id: "HS5",
+    chapter: "hs6",
+    chapterName: "第 6 章 · 线性空间",
+    title: "子空间的交与和",
+    load: "中",
+    minutes: 55,
+    goal: "弄清子空间交与和的结构，掌握维数公式。",
+    homework: "第六章 §6 交集、和与维数计算。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 6, label: "抽查子空间两步判定。" },
+      { id: "intersection", type: "新学", minutes: 15, label: "子空间交与和的定义。" },
+      { id: "dimension", type: "新学", minutes: 16, label: "维数公式及其直观意义。" },
+      { id: "practice", type: "练习", minutes: 13, label: "用两个平面或两个向量组算交与和。" },
+      { id: "check", type: "检查", minutes: 5, label: "写出维数公式并说明交的维数为什么被减掉。" }
+    ]
+  },
+  {
+    date: "2026-12-17",
+    id: "HS6",
+    chapter: "hs6",
+    chapterName: "第 6 章 · 线性空间",
+    title: "子空间的直和",
+    load: "中",
+    minutes: 50,
+    goal: "理解直和与“分解唯一”的关系，掌握三条等价判定。",
+    homework: "第六章 §7 直和判定题。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 6, label: "抽查维数公式。" },
+      { id: "definition", type: "新学", minutes: 14, label: "直和定义：每个向量分解唯一。" },
+      { id: "criteria", type: "新学", minutes: 14, label: "零向量判定、交为零与维数相加三条等价条件。" },
+      { id: "practice", type: "练习", minutes: 11, label: "判断具体两个子空间是否直和。" },
+      { id: "check", type: "检查", minutes: 5, label: "口述直和三条判定。" }
+    ]
+  },
+  {
+    date: "2026-12-18",
+    id: "HS7",
+    chapter: "hs6",
+    chapterName: "第 6 章 · 线性空间",
+    title: "线性空间同构与第六章复习",
+    load: "中",
+    minutes: 55,
+    goal: "理解同构是保持加法和数乘的双射，并完成第六章知识串联。",
+    homework: "第六章章末复习与错题回炉。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 8, label: "抽查直和三条判定。" },
+      { id: "isomorphism", type: "新学", minutes: 16, label: "同构映射的定义与三条性质。" },
+      { id: "practice", type: "练习", minutes: 12, label: "判断映射是否为同构映射。" },
+      { id: "summary", type: "整理", minutes: 14, label: "构建第六章知识框架并整理最高频结论。" },
+      { id: "check", type: "检查", minutes: 5, label: "说明有限维空间为什么同构于 $P^n$。" }
+    ]
+  },
+  {
+    date: "2026-12-19",
+    id: "HS8",
+    chapter: "hs7",
+    chapterName: "第 7 章 · 线性变换",
+    title: "线性变换的定义与运算",
+    load: "高",
+    minutes: 100,
+    goal: "掌握线性变换保加法、保数乘，以及乘法、加法、逆变换和多项式。",
+    homework: "第七章 §1—§2 相关练习。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 10, label: "抽查第六章基、维数、直和与同构。" },
+      { id: "definition", type: "新学", minutes: 25, label: "线性变换定义与常见几何例子。" },
+      { id: "operations", type: "新学", minutes: 20, label: "线性变换的乘积、加法、数乘和逆变换。" },
+      { id: "practice", type: "练习", minutes: 30, label: "验证旋转、投影和矩阵映射是否线性。" },
+      { id: "check", type: "检查", minutes: 15, label: "写出线性变换的两个定义等式。" }
+    ]
+  },
+  {
+    date: "2026-12-20",
+    id: "HS9",
+    chapter: "hs7",
+    chapterName: "第 7 章 · 线性变换",
+    title: "矩阵表示与特征值",
+    load: "高",
+    minutes: 60,
+    goal: "理解线性变换如何由基像决定，并掌握特征值与特征向量的计算。",
+    homework: "第七章 §3—§4 矩阵表示与特征值计算。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 8, label: "抽查线性变换运算律。" },
+      { id: "matrix", type: "新学", minutes: 15, label: "线性变换在基下的矩阵和向量像的计算。" },
+      { id: "similarity", type: "新学", minutes: 12, label: "不同基下矩阵相似与过渡矩阵。" },
+      { id: "eigen", type: "新学", minutes: 20, label: "特征多项式、特征值和特征向量。" },
+      { id: "check", type: "检查", minutes: 5, label: "完成一整道小型特征值计算，并检查三个步骤。" }
+    ]
+  },
+  {
+    date: "2026-12-21",
+    id: "HS10",
+    chapter: "hs7",
+    chapterName: "第 7 章 · 线性变换",
+    title: "对角化、值域与核",
+    load: "高",
+    minutes: 150,
+    goal: "掌握对角化条件，理解值域、核、秩和零度的关系。",
+    homework: "第七章 §5—§6 代表题。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 10, label: "抽查特征值与特征向量求法。" },
+      { id: "diagonal", type: "新学", minutes: 30, label: "线性变换可对角化的充分必要条件。" },
+      { id: "kernel", type: "新学", minutes: 35, label: "值域、核、秩、零度及其维数关系。" },
+      { id: "practice", type: "练习", minutes: 50, label: "判断矩阵能否对角化，并求核的一组基。" },
+      { id: "check", type: "检查", minutes: 25, label: "口述 $n=\dim\ker A+\dim\operatorname{Im}A$。" }
+    ]
+  },
+  {
+    date: "2026-12-22",
+    id: "HS11",
+    chapter: "hs7",
+    chapterName: "第 7 章 · 线性变换",
+    title: "不变子空间、Jordan 与最小多项式",
+    load: "高",
+    minutes: 180,
+    goal: "把第七章后半部分串起来，期末优先掌握判定与基础计算，不钻复杂证明。",
+    homework: "第七章 §7—§9 基础题与两天综合复习。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 10, label: "抽查对角化、值域和核。" },
+      { id: "invariant", type: "新学", minutes: 35, label: "不变子空间定义及其与矩阵分块的关系。" },
+      { id: "canonical", type: "新学", minutes: 45, label: "Jordan 块、Jordan 标准形和最小多项式基础结论。" },
+      { id: "summary", type: "整理", minutes: 70, label: "整理第七章题型模板与高频易错点。" },
+      { id: "check", type: "检查", minutes: 20, label: "用两分钟复述七章主线。" }
+    ]
+  }
+];
+
+const chapterMeta = {
+  hs6: { name: "第 6 章 线性空间", short: "第 6 章" },
+  hs7: { name: "第 7 章 线性变换", short: "第 7 章" },
+  review: { name: "综合复习", short: "复习" }
+};

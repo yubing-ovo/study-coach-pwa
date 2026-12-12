@@ -1,0 +1,405 @@
+const dailyContent = {
+  "2026-12-11": {
+    title: "集合、映射与线性空间",
+    focus: [
+      "分清单射、满射和双射，并能用定义判断。",
+      "掌握线性空间的加法、数乘与八条运算律。",
+      "用具体空间 $P^2$ 解释抽象定义。"
+    ],
+    mustKnow: "线性空间不是一个集合，而是“集合 + 加法 + 数乘 + 八条运算律”。",
+    warning: "只检查加法不检查数乘；看到一个规则不满足，就足以否定线性空间。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · HS1</p>
+        <h2>为什么向量、矩阵、多项式都能被叫作“线性空间”？</h2>
+        <p>今天不靠抽象口号。先把集合和映射弄清楚，再看线性空间到底抽象了哪些共同运算。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节定理与概念清单</strong>
+        <ul>
+          <li>集合、子集、交集、并集。</li>
+          <li>映射、单射、满射、双射、映射复合。</li>
+          <li>数域 \(P\) 上线性空间的加法、数乘和八条运算律。</li>
+          <li>线性空间中零向量、负向量和基本运算性质。</li>
+        </ul>
+      </div>
+
+      <h3>1. 集合：只是把对象放在一起</h3>
+      <p>集合就是把一些确定对象作为整体来看。对象 \(a\) 属于集合 \(M\)，记作：</p>
+      <p class="formula-line">\[
+        a\in M
+      \]</p>
+      <p>不属于则记作 \(a\notin M\)。</p>
+      <p>例如：</p>
+      <p class="formula-line">\[
+        M=\{1,2,3\}
+      \]</p>
+      <p>这里 1、2、3 都是 \(M\) 的元素。</p>
+      <p>如果集合 \(A\) 的每个元素都属于集合 \(B\)，称 \(A\) 是 \(B\) 的子集，写作：</p>
+      <p class="formula-line">\[
+        A\subseteq B
+      \]</p>
+
+      <h3>2. 映射：给每个输入指定唯一输出</h3>
+      <p>从集合 \(M\) 到集合 \(N\) 的映射，记作：</p>
+      <p class="formula-line">\[
+        f:M\to N
+      \]</p>
+      <p>意思是：对每个 \(x\in M\)，按规则 \(f\) 都有唯一的 \(f(x)\in N\)。</p>
+      <div class="lesson-table-wrap">
+        <table class="lesson-table">
+          <thead><tr><th>名称</th><th>白话解释</th><th>判断方法</th></tr></thead>
+          <tbody>
+            <tr><td>单射</td><td>不同输入不会撞到同一个输出</td><td>\(f(x_1)=f(x_2)\Rightarrow x_1=x_2\)</td></tr>
+            <tr><td>满射</td><td>目标集合里每个元素都能被取到</td><td>对每个 \(y\in N\)，都能找到 \(x\)</td></tr>
+            <tr><td>双射</td><td>既单又满，可以一一对应</td><td>单射 + 满射</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>具体数字例子</strong>
+        <p>令 \(f:\mathbb R\to\mathbb R,\ f(x)=2x\)。</p>
+        <p>它是单射：\(2x_1=2x_2\Rightarrow x_1=x_2\)。</p>
+        <p>它也是满射：任给 \(y\in\mathbb R\)，取 \(x=y/2\)，就有 \(f(x)=y\)。</p>
+        <p>因此它是双射。</p>
+      </div>
+
+      <h3>3. 线性空间：抽象的共同运算规则</h3>
+      <p>数域 \(P\) 上的集合 \(V\)，如果定义了向量加法 \(+\) 和数量乘法，并且满足八条运算律，就称为数域 \(P\) 上的线性空间。</p>
+      <p>不要先死背八条。把它们分成三组：</p>
+      <div class="lesson-table-wrap">
+        <table class="lesson-table">
+          <thead><tr><th>类别</th><th>规则</th></tr></thead>
+          <tbody>
+            <tr><td>加法</td><td>交换律、结合律、零向量、负向量</td></tr>
+            <tr><td>数乘</td><td>\(1\alpha=\alpha\)，以及两种数乘结合</td></tr>
+            <tr><td>混合</td><td>数乘对向量加法分配、对数的加法分配</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>把数量写出来就是：</p>
+      <p class="formula-line">\[
+        \alpha+\beta=\beta+\alpha,\qquad
+        (\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)
+      \]</p>
+      <p class="formula-line">\[
+        \alpha+0=\alpha,\qquad
+        \alpha+(-\alpha)=0
+      \]</p>
+      <p class="formula-line">\[
+        1\alpha=\alpha,\qquad
+        (kl)\alpha=k(l\alpha)
+      \]</p>
+      <p class="formula-line">\[
+        k(\alpha+\beta)=k\alpha+k\beta,\qquad
+        (k+l)\alpha=k\alpha+l\alpha
+      \]</p>
+
+      <h3>4. 用 \(P^2\) 验证抽象定义</h3>
+      <p>取 \(P=\mathbb R\)，集合：</p>
+      <p class="formula-line">\[
+        V=\mathbb R^2=\{(x_1,x_2)\mid x_1,x_2\in\mathbb R\}
+      \]</p>
+      <p>定义：</p>
+      <p class="formula-line">\[
+        (x_1,x_2)+(y_1,y_2)=(x_1+y_1,x_2+y_2)
+      \]</p>
+      <p class="formula-line">\[
+        k(x_1,x_2)=(kx_1,kx_2)
+      \]</p>
+      <p>零向量是 \((0,0)\)，\((x_1,x_2)\) 的负向量是 \((-x_1,-x_2)\)。</p>
+      <p>例如：</p>
+      <p class="formula-line">\[
+        (1,2)+(3,-1)=(4,1),\qquad
+        2(1,2)=(2,4)
+      \]</p>
+      <p>所以平面向量集合 \(\mathbb R^2\) 是实数域上的线性空间。</p>
+
+      <h3>5. 今天必须分清</h3>
+      <ul>
+        <li>集合只是对象整体，不自动带运算。</li>
+        <li>映射要求“每个输入都有唯一输出”。</li>
+        <li>线性空间不只是集合，还必须有加法和数乘，并满足八条运算律。</li>
+        <li>“元素是矩阵”或“元素是多项式”，也可以构成线性空间。</li>
+      </ul>
+
+      <h3>6. 可能考法</h3>
+      <ul>
+        <li>判断题：某集合是否构成线性空间。</li>
+        <li>选择题：映射是否单射、满射、双射。</li>
+        <li>填空题：零向量、负向量、数乘运算。</li>
+        <li>概念题：矩阵集合、多项式集合是否对加法和数乘封闭。</li>
+      </ul>
+
+      <h3>7. 易错点</h3>
+      <ul class="error-list">
+        <li>认为任意集合只要元素多就是线性空间。</li>
+        <li>只检查加法，忘记检查数乘。</li>
+        <li>把单射和满射混为一谈。</li>
+        <li>构造映射时一个输入对应多个输出，因此根本不是映射。</li>
+      </ul>
+
+      <h3>8. 今日作业</h3>
+      <p><strong>第十一次作业第 3(1,3,7,8) 题。</strong>这组题都按“集合 + 运算 + 八条律”检查。</p>
+      <ol>
+        <li>先写清集合元素是什么。</li>
+        <li>检查加法是否封闭。</li>
+        <li>检查数乘是否封闭。</li>
+        <li>找出最容易违反的零元素或分配律反例。</li>
+      </ol>
+      <details class="answer-details">
+        <summary>完成后展开教师反馈中的高频陷阱</summary>
+        <p>若定义 \(k\circ\alpha=\alpha\)，取 \(k=0\) 会得到 \(0\circ\alpha=\alpha\neq0\)，可快速否定线性空间。</p>
+        <p>若在 \(\mathbb R^+\) 上定义 \(a\oplus b=ab\)、\(k\circ a=a^k\)，则零元素是 \(1\)，不是数字 \(0\)；负元素是 \(a^{-1}\)。</p>
+      </details>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与二级结论</strong>
+        <ul>
+          <li>线性空间是保持加法与数量乘法的代数结构。</li>
+          <li>矩阵空间、多项式空间和函数空间都可以是线性空间。</li>
+          <li>判断线性空间时，先检查加法和数乘是否封闭，再核对运算律。</li>
+          <li>有限维线性空间后面会与 \(P^n\) 建立同构。</li>
+        </ul>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>第十一次作业 3(1,3,7,8)。</strong></p>
+      <p>每题先写：集合是什么、加法是什么、数乘是什么，再检查最容易违反的运算律。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · HS1</p>
+        <h2>关灯前只检查这五项</h2>
+      </div>
+      <div class="review-points">
+        <div><span>1</span><p>集合：对象的整体。</p></div>
+        <div><span>2</span><p>映射：每个输入只有唯一输出。</p></div>
+        <div><span>3</span><p>双射 = 单射 + 满射。</p></div>
+        <div><span>4</span><p>线性空间 = 加法 + 数乘 + 八条运算律。</p></div>
+        <div><span>5</span><p>线性空间判断先看封闭性。</p></div>
+      </div>
+      <h3>把线性空间定义重新说完整</h3>
+      <p>线性空间首先是一个集合，其次集合上要定义向量加法和数量乘法。只有两种运算都封闭，并且八条运算律全部成立，才是线性空间。</p>
+      <p>检查一个反例时，不必逐条否定八条律；只要加法、数乘或某一条运算律失败，就可以判断它不是线性空间。</p>
+      <h3>举例自测</h3>
+      <p>\(f:\mathbb R\to\mathbb R,\ f(x)=x^2\) 是双射吗？</p>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>不是满射：负数取不到。也不是单射：\(f(1)=f(-1)\)。</p>
+      </details>
+      <h3>闭卷复述</h3>
+      <ol>
+        <li>线性空间为什么不能只是一个集合？</li>
+        <li>矩阵集合为什么可能构成线性空间？</li>
+        <li>检查线性空间时为什么先检查封闭性？</li>
+      </ol>
+    `
+  },
+  "2026-12-12": {
+    title: "第六章 D1 轻量复盘",
+    focus: [
+      "口述单射、满射、双射的区别。",
+      "把线性空间八条运算律分成三组。",
+      "今天为四级考试日，只做轻量回忆。"
+    ],
+    mustKnow: "双射 = 单射 + 满射；线性空间必须先有合法的加法与数乘。",
+    warning: "不要增加新章节；今天考试优先，数学任务控制在 20 分钟。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">LIGHT REVIEW · 12 月 12 日</p>
+        <h2>今天不加新内容，只把基础概念压实</h2>
+      </div>
+      <div class="lesson-priority">
+        <h3>滚动复习</h3>
+        <ol>
+          <li>单射、满射、双射分别是什么意思？</li>
+          <li>线性空间需要哪两类运算？</li>
+          <li>为什么只检查“不封闭”就可以否定一个线性空间？</li>
+        </ol>
+      </div>
+      <h3>八条运算律分组</h3>
+      <ul>
+        <li>加法：交换、结合、零向量、负向量。</li>
+        <li>数乘：\(1\alpha=\alpha\)，以及数乘结合。</li>
+        <li>分配：数乘对向量加法、数加对向量分别分配。</li>
+      </ul>
+      <h3>今日只做</h3>
+      <p>把线性空间定义用自己的话写成三句，并列出一个“不是线性空间”的具体例子。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">LIGHT REVIEW</p>
+        <h2>12 月 12 日只复习，不赶进度</h2>
+      </div>
+      <p>今天不做复杂题，只需要保证 D1 的基础没有被“背过去”。</p>
+      <ol>
+        <li>闭卷写出线性空间的两类运算。</li>
+        <li>说出八条律的三组结构。</li>
+        <li>明天开始维数、基与坐标。</li>
+      </ol>
+    `
+  },
+  "2026-12-13": {
+    title: "维数、基与坐标",
+    focus: [
+      "判断一组向量线性相关还是线性无关。",
+      "理解基是“线性无关且能表示全部向量”的向量组。",
+      "会用矩阵初等行变换求秩、基和坐标。"
+    ],
+    mustKnow: "$n$ 维空间中，任意 $n$ 个线性无关向量都构成一组基；坐标是向量在该基下的表示系数。",
+    warning: "向量组里含零向量必线性相关；会张成整个空间不等于线性无关，必须两个条件同时满足才叫基。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · HS2</p>
+        <h2>维数、基与坐标：把抽象向量变成有序数组</h2>
+        <p>今天把“线性空间”落到可计算的基、维数和坐标上。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节定理与公式清单</strong>
+        <ul>
+          <li>线性组合与线性相关/无关的定义。</li>
+          <li>基的定义：线性无关且能线性表出空间中任意向量。</li>
+          <li>$n$ 维空间中任意 $n$ 个线性无关向量构成一组基。</li>
+          <li>向量坐标就是它按基向量线性表示的系数。</li>
+        </ul>
+      </div>
+
+      <h3>1. 线性组合与张成</h3>
+      <p>如果</p>
+      <p class="formula-line">\[
+        \alpha=k_1\alpha_1+k_2\alpha_2+\cdots+k_r\alpha_r,
+      \]</p>
+      <p>就称 \(\alpha\) 是这组向量的线性组合。</p>
+      <p>一组向量所有线性组合组成的集合，叫它们生成的子空间，记作：</p>
+      <p class="formula-line">\[
+        \operatorname{span}(\alpha_1,\dots,\alpha_r)
+      \]</p>
+
+      <h3>2. 线性相关与线性无关</h3>
+      <p>若存在不全为零的数 \(k_1,\dots,k_r\)，使</p>
+      <p class="formula-line">\[
+        k_1\alpha_1+\cdots+k_r\alpha_r=0,
+      \]</p>
+      <p>则向量组线性相关；否则线性无关。</p>
+      <div class="lesson-callout">
+        <strong>白话判断</strong>
+        <p>相关：至少有一个向量“多余”，能由其他向量拼出来。</p>
+        <p>无关：每个向量都提供新方向，没有人能被其他向量完全替代。</p>
+      </div>
+
+      <h3>3. 基、维数与坐标</h3>
+      <p>若 \(\varepsilon_1,\dots,\varepsilon_n\) 满足：</p>
+      <ol>
+        <li>它们线性无关；</li>
+        <li>空间 \(V\) 中任何向量都能由它们线性表出；</li>
+      </ol>
+      <p>那么它们就是 \(V\) 的一组基，\(n\) 为空间维数。</p>
+      <p>若</p>
+      <p class="formula-line">\[
+        \alpha=x_1\varepsilon_1+\cdots+x_n\varepsilon_n,
+      \]</p>
+      <p>则 \((x_1,\dots,x_n)^T\) 是 \(\alpha\) 在该基下的坐标。</p>
+
+      <h3>4. 具体例子</h3>
+      <p>在 \(\mathbb R^3\) 中取</p>
+      <p class="formula-line">\[
+        \alpha_1=(1,0,0),\quad
+        \alpha_2=(0,1,0),\quad
+        \alpha_3=(1,1,0).
+      \]</p>
+      <p>因为</p>
+      <p class="formula-line">\[
+        \alpha_3=\alpha_1+\alpha_2,
+      \]</p>
+      <p>所以三者线性相关，不能构成 \(\mathbb R^3\) 的基。</p>
+      <p>加入 \(\alpha_4=(0,0,1)\) 后，\(\alpha_1,\alpha_2,\alpha_4\) 线性无关且能生成整个空间，所以它们是一组基。</p>
+
+      <h3>5. 考场算法：求极大无关组与秩</h3>
+      <ol>
+        <li>把每个向量作为列向量排成矩阵 \(A\)。</li>
+        <li>只做初等行变换，化成行阶梯形。</li>
+        <li>非零行数就是秩。</li>
+        <li>主元所在列对应的原向量，构成一个极大线性无关组。</li>
+      </ol>
+
+      <h3>6. 求坐标</h3>
+      <p>已知基向量 \(\varepsilon_i\) 和向量 \(\alpha\)，解线性方程组：</p>
+      <p class="formula-line">\[
+        (\varepsilon_1,\dots,\varepsilon_n)X=\alpha.
+      \]</p>
+      <p>解出的 \(X\) 就是坐标。</p>
+
+      <h3>7. 今日作业</h3>
+      <p>关联作业：第十一次作业第 8(2)(3)、10 题，以及基与维数的补充练习。</p>
+      <ol>
+        <li>第 8(2)：对称、反对称、上三角形矩阵空间分别找“位置基”。</li>
+        <li>第 8(3)：按定义找一组基并验证线性无关。</li>
+        <li>第 10 题：先写向量组矩阵，再做行变换。</li>
+      </ol>
+      <details class="answer-details">
+        <summary>完成后再展开关键结论</summary>
+        <p>对称矩阵：对角位置 \(E_{ii}\) 加上对称位置 \(E_{ij}+E_{ji}\)。</p>
+        <p>反对称矩阵：\(E_{ij}-E_{ji}\)，对角元素全为 0。</p>
+        <p>上三角矩阵：\(E_{ij}\)，其中 \(i\le j\)。</p>
+      </details>
+
+      <h3>8. 易错点</h3>
+      <ul class="error-list">
+        <li>含零向量的向量组一定线性相关。</li>
+        <li>“能表示全部向量”只说明张成；“线性无关”必须另外检查。</li>
+        <li>对列向量组做行变换时，主元列要对应原来的列。</li>
+        <li>坐标顺序必须与基向量顺序一致。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与二级结论</strong>
+        <ul>
+          <li>基不唯一，但维数唯一。</li>
+          <li>任意极大线性无关组的向量个数都等于秩。</li>
+          <li>取定基后，抽象向量与坐标向量一一对应，这是后续同构的基础。</li>
+        </ul>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>第十一次作业 8(2)(3)、10。</strong></p>
+      <p>先确定每种矩阵空间的“自由位置”，再写基；第 10 题先排矩阵再做行变换。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · HS2</p>
+        <h2>把“基”和“坐标”完整复述一次</h2>
+      </div>
+      <p>基不是“随便找几个向量”，而是必须同时满足两个条件：</p>
+      <ol>
+        <li>这组向量线性无关；</li>
+        <li>空间中的每个向量都能由它们线性表示。</li>
+      </ol>
+      <p>满足这两个条件后，向量按基展开的系数就是坐标：</p>
+      <p class="formula-line">\[
+        \alpha=x_1\varepsilon_1+\cdots+x_n\varepsilon_n
+        \quad\Longleftrightarrow\quad
+        [\alpha]=(x_1,\dots,x_n)^T
+      \]</p>
+      <p>若向量组里存在一个向量能由其他向量表出，就线性相关；若每个向量都必须参与，才线性无关。</p>
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>$R^3$ 中 $(1,0,0),(0,1,0),(1,1,0)$ 为什么不是基？</li>
+        <li>对称矩阵空间的一组“位置基”由哪些矩阵组成？</li>
+        <li>求坐标时为什么要解线性方程组？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① 第三向量是前两个之和，三者相关；② \(E_{ii}\) 和 \(E_{ij}+E_{ji}\)；③ 因为坐标正是按基向量线性表示的系数。</p>
+      </details>
+      <div class="lesson-callout">
+        <strong>雪球复习</strong>
+        <p>明天先复述线性空间定义，再学习基变换与坐标变换。</p>
+      </div>
+    `
+  }
+};
