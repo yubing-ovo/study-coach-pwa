@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-higher-algebra-coach-v20";
+const CACHE_NAME = "my-higher-algebra-coach-v21";
 const CACHE_PREFIX = "my-higher-algebra-coach-";
 const NETWORK_TIMEOUT_MS = 4500;
 const CORE_ASSETS = new Set([

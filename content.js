@@ -534,9 +534,9 @@ const dailyContent = {
   "2026-12-14": {
     title: "Lagrange 余项与证明题",
     focus: [
-      "分清 Peano 余项与 Lagrange 余项的用途。",
-      "会用导数上界估计 Taylor 截断误差。",
-      "掌握“选点—展开—相加减—取界”的证明题模板。"
+      "先回看三天合并日中的微分、一阶形式不变与 Taylor 展开主线。",
+      "再分清 Peano 余项与 Lagrange 余项，会用导数上界估计误差。",
+      "最后掌握“选点—展开—相加减—取界”的证明题模板。"
     ],
     mustKnow: "拉格朗日余项：$R_n(x)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-x_0)^{n+1}$，其中 $\\xi$ 位于 $x_0$ 与 $x$ 之间。",
     warning: "Peano 余项只能说明局部误差阶，不能直接给出数值上界；要求误差必须使用 Lagrange 余项并对导数在区间上取最大界。",
@@ -545,6 +545,15 @@ const dailyContent = {
         <p class="eyebrow">TODAY'S LESSON · M3</p>
         <h2>不仅要“近似”，还要知道最多会错多少</h2>
         <p>昨天会用 Peano 余项求极限；今天补上能估计数值误差的工具：Lagrange 余项。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>个性化回看 · 按三天合并后的薄弱点重排</strong>
+        <ul>
+          <li>先用一句话回看 \(\Delta y\) 与 \(dy\)：真实增量与线性主部不能混同。</li>
+          <li>一阶微分形式不变可以简化复合函数，但高阶微分不能机械照搬。</li>
+          <li>Peano 余项只说明极限中的误差阶；今天遇到“估计误差大小”时改用 Lagrange 余项。</li>
+        </ul>
       </div>
 
       <div class="lesson-callout">
@@ -681,8 +690,17 @@ const dailyContent = {
       </details>
 
       <div class="lesson-callout">
-        <strong>回访前期错题</strong>
-        <p>再抽查一次：\(\Delta y\) 与 \(dy\) 的区别、一阶形式不变但高阶一般不变的例子。明天的基变换学习前，先保留这两处数分易错点。</p>
+        <strong>个性化抽测 · 不看书回答</strong>
+        <ol>
+          <li>如果题目要“证明误差小于某数”，应使用哪种余项？</li>
+          <li>求极限时怎样判断展开阶数已经足够？</li>
+          <li>证明题模板的第一步和最后一步分别是什么？</li>
+        </ol>
+        <details class="answer-details">
+          <summary>做完再展开</summary>
+          <p>① 用 Lagrange 余项，并在区间上放大高阶导数；② 看抵消后是否出现第一个不消去的非零项；③ 先写展开点与目标阶数，最后取导数上界并检查不等式方向。</p>
+        </details>
+        <p>继续回访：\(\Delta y\) 与 \(dy\) 的区别，以及一阶形式不变、高阶一般不变的典型例子。</p>
       </div>
     `
   }
