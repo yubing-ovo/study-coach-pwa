@@ -703,6 +703,169 @@ const dailyContent = {
         <p>继续回访：\(\Delta y\) 与 \(dy\) 的区别，以及一阶形式不变、高阶一般不变的典型例子。</p>
       </div>
     `
+  },
+  "2026-12-15": {
+    title: "第 5 章收口与第一换元",
+    focus: [
+      "用新旧错题回炉完成微分与 Taylor 的章节收口。",
+      "掌握原函数、基本积分表和线性性质。",
+      "会识别“内层函数 × 内层导数”，完成第一换元并求导检查。"
+    ],
+    mustKnow: "第一换元法：若 \(F'(u)=f(u)\)，且 \(u=\varphi(x)\)，则 \(\\int f(\\varphi(x))\\varphi'(x)\\,dx=F(\\varphi(x))+C\)。",
+    warning: "换元后必须保留 \(du\) 对应的系数；不定积分最后要写 \(+C\)，并用求导回查。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · M4</p>
+        <h2>从“会求导”转向“会反着找原函数”</h2>
+        <p>今天先收口第 5 章，再进入不定积分的第一种核心方法：第一换元法。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节定理与公式清单</strong>
+        <ul>
+          <li>原函数：若 \(F'(x)=f(x)\)，则 \(F\) 是 \(f\) 的一个原函数。</li>
+          <li>若两个原函数只有常数差，则不定积分写作 \(\int f(x)\,dx=F(x)+C\)。</li>
+          <li>线性性质：积分的和差可以拆开，常数因子可以提出。</li>
+          <li>第一换元：\(\int f(\varphi(x))\varphi'(x)\,dx=\int f(u)\,du\)，其中 \(u=\varphi(x)\)。</li>
+        </ul>
+      </div>
+
+      <h3>1. 雪球复习：第 5 章收口</h3>
+      <ol>
+        <li>\(dy=f'(x_0)dx\) 与 \(\Delta y=f'(x_0)\Delta x+o(\Delta x)\) 各强调什么？</li>
+        <li>Peano 余项和 Lagrange 余项分别适合什么题？</li>
+        <li>Taylor 展开的阶数不够时，求极限会发生什么？</li>
+      </ol>
+      <p>这三问对应前面的三类高频错误：微增量混淆、余项用途混淆、展开阶数判断不足。第 5 章今天就以这三类错误为检查标准收口。</p>
+
+      <h3>2. 原函数与不定积分</h3>
+      <p>求不定积分就是寻找一个函数，使它求导后回到被积函数：</p>
+      <p class="formula-line key">\[
+        \int f(x)\,dx=F(x)+C
+        \quad\Longleftrightarrow\quad
+        F'(x)=f(x).
+      \]</p>
+      <p>\(C\) 不是装饰，而是任意常数。任何不定积分结果都应带 \(+C\)。</p>
+
+      <h3>3. 必会基本积分表</h3>
+      <div class="formula-grid">
+        <span>\(\displaystyle\int x^\alpha dx=\frac{x^{\alpha+1}}{\alpha+1}+C\quad(\alpha\neq-1)\)</span>
+        <span>\(\displaystyle\int \frac{dx}{x}=\ln|x|+C\)</span>
+        <span>\(\displaystyle\int e^xdx=e^x+C\)</span>
+        <span>\(\displaystyle\int \sin x\,dx=-\cos x+C\)</span>
+        <span>\(\displaystyle\int \cos x\,dx=\sin x+C\)</span>
+        <span>\(\displaystyle\int \sec^2x\,dx=\tan x+C\)</span>
+        <span>\(\displaystyle\int \frac{dx}{1+x^2}=\arctan x+C\)</span>
+        <span>\(\displaystyle\int \frac{dx}{\sqrt{1-x^2}}=\arcsin x+C\)</span>
+      </div>
+
+      <h3>4. 线性性质</h3>
+      <p class="formula-line">\[
+        \int\bigl(af(x)+bg(x)\bigr)\,dx
+        =a\int f(x)\,dx+b\int g(x)\,dx.
+      \]</p>
+      <p>常数可以提出来，和差可以拆开。但两个函数相乘不能随便拆成两个积分的乘积。</p>
+
+      <h3>5. 第一换元法的识别信号</h3>
+      <p>如果被积式里同时出现内层函数和它的导数，就考虑设 \(u=\varphi(x)\)：</p>
+      <p class="formula-line key">\[
+        du=\varphi'(x)\,dx,
+        \qquad
+        \int f(\varphi(x))\varphi'(x)\,dx
+        =\int f(u)\,du.
+      \]</p>
+      <div class="lesson-callout">
+        <strong>例子 1：\(2x\) 与 \(x^2\)</strong>
+        <p class="formula-line">\[
+          \int 2xe^{x^2}dx
+          \overset{u=x^2}{=}\int e^u du=e^{x^2}+C.
+        \]</p>
+        <p>检查：对 \(e^{x^2}\) 求导，得到 \(2xe^{x^2}\)。</p>
+      </div>
+      <div class="lesson-callout">
+        <strong>例子 2：系数需要补出来</strong>
+        <p class="formula-line">\[
+          \int x\cos(x^2)dx
+          =\frac12\int 2x\cos(x^2)dx
+          =\frac12\sin(x^2)+C.
+        \]</p>
+        <p>题目中只有 \(x\)，而内层导数 \(2x\) 的系数是 2，所以要补一个 \(2\)，外面再乘 \(1/2\)。</p>
+      </div>
+
+      <h3>6. 考场步骤</h3>
+      <ol>
+        <li>观察被积式中是否有某个内层函数及其导数。</li>
+        <li>设 \(u\) 为内层函数，写出 \(du=\varphi'(x)dx\)。</li>
+        <li>把题目中的系数调整成 \(du\) 的完整形式。</li>
+        <li>换成 \(u\) 的积分并求出原函数。</li>
+        <li>换回 \(x\)，最后对结果求导检查。</li>
+      </ol>
+
+      <h3>7. 易错点</h3>
+      <ul class="error-list">
+        <li>换元时只换函数，没有把 \(dx\) 换成 \(du\)。</li>
+        <li>缺少内层导数系数时直接略过，导致结果整体少乘或多乘常数。</li>
+        <li>结果忘记写 \(+C\)。</li>
+        <li>把 \(\int fg\,dx\) 擅自写成 \(\int f\,dx\int g\,dx\)。</li>
+        <li>求导检查时漏用链式法则。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与常用结论</strong>
+        <ul>
+          <li>第一换元法的实质是逆用复合函数求导。</li>
+          <li>积分结果可以通过求导立即验证，这是最稳的检查方式。</li>
+          <li>看到 \(\varphi(x)\) 与 \(\varphi'(x)\) 同时出现，优先尝试第一换元。</li>
+        </ul>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>先回炉第 5 章错题，再完成 6.1 指定题，并开始 6.2 第 1 题中的 3 道代表题。</strong></p>
+      <p>每题必须留下：①选择的 \(u\)；②\(du\) 如何得到；③化简后的 \(u\) 积分；④换回 \(x\) 后求导检查。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · M4</p>
+        <h2>睡前检查：积分是不是“倒着求导”</h2>
+      </div>
+      <p>今天的主线只有一句：不定积分寻找的是原函数，第一换元法是在逆用链式法则。</p>
+      <p class="formula-line">\[
+        \int f(x)\,dx=F(x)+C
+        \quad\Longleftrightarrow\quad
+        F'(x)=f(x).
+      \]</p>
+
+      <h3>必须默写的三组</h3>
+      <ul>
+        <li>幂函数与 \(1/x\)：分别得到 \(\dfrac{x^{\alpha+1}}{\alpha+1}+C\) 和 \(\ln|x|+C\)。</li>
+        <li>三角函数：\(\int\sin x=-\cos x+C\)，\(\int\cos x=\sin x+C\)。</li>
+        <li>反三角相关：\(\int\frac{dx}{1+x^2}=\arctan x+C\)，\(\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+C\)。</li>
+      </ul>
+
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>计算 \(\int 2xe^{x^2}dx\)。</li>
+        <li>计算 \(\int x\cos(x^2)dx\)。</li>
+        <li>为什么积分结果最后必须求导检查？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① \(e^{x^2}+C\)；② \(\frac12\sin(x^2)+C\)；③ 求导能直接检验结果是否回到被积函数，也能暴露换元系数和链式法则错误。</p>
+      </details>
+
+      <div class="lesson-callout">
+        <strong>个性化抽测 · 不看书回答</strong>
+        <ol>
+          <li>第一换元法的两个识别信号是什么？</li>
+          <li>题目只有 \(x\)，但 \(u=x^2\) 的导数是 \(2x\)，系数怎样处理？</li>
+          <li>不定积分结果最容易漏写的部分是什么？</li>
+        </ol>
+        <details class="answer-details">
+          <summary>做完再展开</summary>
+          <p>① 内层函数与内层导数同时出现；② 先补成完整 \(du\)，再在外层乘对应倒数；③ 任意常数 \(C\)。</p>
+        </details>
+      </div>
+    `
   }
 };
 

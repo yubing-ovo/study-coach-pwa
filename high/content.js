@@ -598,6 +598,160 @@ const dailyContent = {
         <p>继续回访：八条运算律的三组分类、含零向量必线性相关，以及“张成不等于线性无关”。</p>
       </div>
     `
+  },
+  "2026-12-15": {
+    title: "线性子空间",
+    focus: [
+      "理解子空间是“本身也能构成线性空间”的非空子集。",
+      "掌握非空、加法封闭、数乘封闭的两步判定。",
+      "会用零向量和反例快速排除不是子空间的集合。"
+    ],
+    mustKnow: "子空间 \(W\subseteq V\) 必须非空，并且对加法、数乘都封闭：\(\alpha,\beta\\in W\)、\(k\\in P\) 时，\(\alpha+\\beta\\in W\)、\(k\alpha\\in W\)。",
+    warning: "第一步必须检查非空；通常直接检查 \(0\\in W\)。只证明加法封闭或只证明数乘封闭都不够。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · HS4</p>
+        <h2>不是随便拿一个子集，都能继续叫线性空间</h2>
+        <p>今天把基与坐标收口，开始判断一个子集是否保留了线性空间所需的全部运算。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节定理与概念清单</strong>
+        <ul>
+          <li>子空间是线性空间 \(V\) 的一个非空子集 \(W\)，并且按 \(V\) 中原有的加法和数乘仍构成线性空间。</li>
+          <li>实用判定：\(W\) 非空，且对加法、数乘封闭。</li>
+          <li>子空间必含零向量；不含零向量的集合一定不是子空间。</li>
+          <li>一组向量的生成空间是一个子空间。</li>
+        </ul>
+      </div>
+
+      <h3>1. 雪球复习：基、维数与坐标</h3>
+      <ol>
+        <li>一组向量成为基，必须同时满足哪两个条件？</li>
+        <li>为什么含零向量的向量组一定线性相关？</li>
+        <li>换基时，过渡矩阵的列表示什么？</li>
+      </ol>
+      <p>今天的子空间判断会反复使用“线性组合”和“封闭”：从子空间中取向量，再做加法和数乘，结果不能跑出这个子集。</p>
+
+      <h3>2. 子空间的定义</h3>
+      <p>设 \(V\) 是数域 \(P\) 上的线性空间，\(W\subseteq V\)。若 \(W\) 按 \(V\) 中原有的加法和数乘也构成线性空间，就称 \(W\) 是 \(V\) 的子空间。</p>
+      <p>实际做题不必重新逐条验证八条运算律。下面的条件是充要条件：</p>
+      <p class="formula-line key">\[
+        W\neq\varnothing,\qquad
+        \alpha,\beta\in W\Rightarrow\alpha+\beta\in W,\qquad
+        k\in P,\alpha\in W\Rightarrow k\alpha\in W.
+      \]</p>
+
+      <h3>3. 两步判定法</h3>
+      <ol>
+        <li><strong>非空：</strong>验证 \(0\in W\)，或举出 \(W\) 中一个具体向量。</li>
+        <li><strong>封闭：</strong>说明 \(W\) 中任意两个向量相加仍在 \(W\)，任意数乘仍在 \(W\)。</li>
+      </ol>
+      <div class="lesson-callout">
+        <strong>为什么零向量这么好用</strong>
+        <p>所有子空间都含零向量。如果题目给出的集合只含 \(x+y=1\) 或某个非零常数项，代入零向量立即失败，就不必继续验证。</p>
+      </div>
+
+      <h3>4. 具体例子</h3>
+      <p><strong>例 1：过原点的直线。</strong></p>
+      <p class="formula-line">\[
+        W=\{(x,y)\in\mathbb R^2\mid y=2x\}.
+      \]</p>
+      <p>它含 \((0,0)\)。任取 \((x_1,2x_1),(x_2,2x_2)\in W\)，相加得到 \((x_1+x_2,2x_1+2x_2)\in W\)；数乘后仍满足 \(y=2x\)。所以 \(W\) 是子空间。</p>
+
+      <p><strong>例 2：不过原点的直线。</strong></p>
+      <p class="formula-line">\[
+        W=\{(x,y)\mid x+y=1\}.
+      \]</p>
+      <p>\((0,0)\notin W\)，所以 \(W\) 不是子空间。</p>
+
+      <p><strong>例 3：生成空间。</strong></p>
+      <p>若 \(W=\operatorname{span}(\alpha_1,\dots,\alpha_s)\)，则 \(W\) 对线性组合仍然封闭，所以它一定是子空间。</p>
+
+      <h3>5. 考场判断流程</h3>
+      <ol>
+        <li>先看是否含零向量；若不含，直接否定。</li>
+        <li>若含零向量，取任意两个元素 \(u,v\in W\)，检查 \(u+v\in W\)。</li>
+        <li>再取任意数 \(k\)，检查 \(ku\in W\)。</li>
+        <li>证明“是”要说明任意元素都成立；证明“不是”只需给出一个具体反例。</li>
+      </ol>
+
+      <h3>6. 今日作业</h3>
+      <p><strong>第十一次作业第 7(1)、13、15 题。</strong></p>
+      <ol>
+        <li>先写清候选集合和它所在的线性空间。</li>
+        <li>先检查零元素。</li>
+        <li>再取 \(u,v\) 和 \(k\) 验证两条封闭性。</li>
+        <li>若是否定，必须写出落在集合外的具体反例。</li>
+      </ol>
+
+      <h3>7. 易错点</h3>
+      <ul class="error-list">
+        <li>忘记检查非空，尤其是零向量条件。</li>
+        <li>只检查两个具体向量，没有证明“任意”。</li>
+        <li>只检查加法，漏掉数乘封闭。</li>
+        <li>把“是 \(V\) 的子集”和“是 \(V\) 的子空间”混为一谈。</li>
+        <li>否定时只写“显然不对”，没有给出具体向量。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与常用结论</strong>
+        <ul>
+          <li>子空间的交仍是子空间；两个子空间的并不一定是子空间。</li>
+          <li>任意一组向量的所有线性组合构成生成子空间。</li>
+          <li>子空间一旦非空并对加法、数乘封闭，八条运算律会从原空间自动继承。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout supplement">
+        <strong>课件主线之外 / 延伸方法</strong>
+        <p>空间中的点时，先画图能快速排错：过原点的直线才可能是一维子空间；不过原点的平行线肯定不行。</p>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>第十一次作业 7(1)、13、15。</strong></p>
+      <p>每题的提交格式固定为：①候选集合；②零元素检查；③加法封闭的任意证明或反例；④数乘封闭的任意证明或反例。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · HS4</p>
+        <h2>子空间只看三件事：非空、加法封闭、数乘封闭</h2>
+      </div>
+      <p>子空间不是“随便挑一部分向量”，而是这部分向量做完原来的加法和数乘后仍留在里面。</p>
+      <p class="formula-line">\[
+        W\subseteq V,\qquad
+        0\in W,\qquad
+        u,v\in W\Rightarrow u+v\in W,\qquad
+        k\in P,u\in W\Rightarrow ku\in W.
+      \]</p>
+
+      <h3>白话复述</h3>
+      <p>如果 \(W\) 含零向量，并且任取 \(W\) 中两个向量相加、任取一个数与其中向量相乘，结果都仍在 \(W\)，那么八条运算律不必重证，直接从 \(V\) 继承。</p>
+
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>\(W=\{(x,y)\mid x+y=1\}\) 为什么不是子空间？</li>
+        <li>\(W=\{(x,y)\mid x=2y\}\) 是否为零向量所在的直线？</li>
+        <li>为什么生成空间一定是子空间？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① 不含 \((0,0)\)；② 是，过原点的直线；③ 两个线性组合相加、数乘后仍是这些向量的线性组合。</p>
+      </details>
+
+      <div class="lesson-callout">
+        <strong>个性化抽测 · 不看书回答</strong>
+        <ol>
+          <li>判断子空间第一步最快检查哪个特殊元素？</li>
+          <li>要证明一个集合“不是子空间”，最少需要给什么？</li>
+          <li>为什么证明封闭时不能只取两个具体向量？</li>
+        </ol>
+        <details class="answer-details">
+          <summary>做完再展开</summary>
+          <p>① 零向量；② 一个落在集合外的具体反例；③ 子空间要求对所有元素都成立，具体例子只能证伪。</p>
+        </details>
+      </div>
+    `
   }
 };
 
