@@ -25,5 +25,15 @@ const reinforcementItems = [
     question: String.raw`为什么一阶微分可写 \(dy=f'(u)\,du\)，高阶微分却一般不能？`,
     knowledge: String.raw`一阶时 \(du\) 自动吸收内层导数；高阶还会出现 \(d^2u\) 等额外项。`,
     check: String.raw`用 \(y=e^{x^2}\) 比较 \(d^2y\) 的两种写法。`
+  },
+  {
+    id: "math-daily-2026-12-13",
+    date: "2026-12-13",
+    title: "12 月 13 日问答汇总：微分与 Taylor",
+    priority: "高",
+    source: "2026-12-13 · 当日学习问答",
+    question: "三天合并学习后，哪些数分结论必须闭卷分清？",
+    knowledge: String.raw`\(\Delta y\) 是真实增量，\(dy\) 是线性主部；一阶微分形式不变，高阶一般不变；Peano 余项只描述误差阶，不能直接当作误差上界。`,
+    check: String.raw`闭卷完成三问：\(dy\) 与 \(\Delta y\) 的区别、高阶微分为什么不能机械套形式不变、求极限时怎样判断展开阶数足够。`
   }
 ];
