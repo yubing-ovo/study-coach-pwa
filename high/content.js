@@ -401,5 +401,184 @@ const dailyContent = {
         <p>明天先复述线性空间定义，再学习基变换与坐标变换。</p>
       </div>
     `
+  },
+  "2026-12-14": {
+    title: "基变换与坐标变换",
+    focus: [
+      "会读过渡矩阵，并分清旧基、新基和向量坐标。",
+      "掌握基变换与坐标变换的矩阵关系。",
+      "能用二维具体基完成一次坐标换算。"
+    ],
+    mustKnow: "若 Y、X 分别是同一向量在新基、旧基下的坐标，则 X = A Y，其中 A 是从旧基到新基的过渡矩阵；反向换算 Y = A⁻¹X。",
+    warning: "过渡矩阵按新基向量在旧基下的坐标为列来排；不要把坐标列和基向量列写反，也不要漏掉反向换算时的 A⁻¹。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · HS3</p>
+        <h2>换一组基，同一个向量会换一张“身份证”</h2>
+        <p>昨天会求基和坐标；今天解决：换基以后，基向量和坐标分别怎样变化。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节定理与公式清单</strong>
+        <ul>
+          <li>基变换：\((\eta_1,\dots,\eta_n)=(\varepsilon_1,\dots,\varepsilon_n)A\)。</li>
+          <li>过渡矩阵 \(A\) 的第 \(j\) 列，是新基向量 \(\eta_j\) 在旧基 \(\varepsilon_1,\dots,\varepsilon_n\) 下的坐标。</li>
+          <li>坐标变换：\(X=AY\)，其中 \(X\) 为旧坐标，\(Y\) 为新坐标。</li>
+          <li>反向换算：\(Y=A^{-1}X\)。</li>
+          <li>任何两组基之间的过渡矩阵都可逆。</li>
+        </ul>
+      </div>
+
+      <h3>1. 先做雪球复习</h3>
+      <ol>
+        <li>基必须同时满足哪两个条件？</li>
+        <li>向量 \(\alpha=x_1\varepsilon_1+\cdots+x_n\varepsilon_n\) 的坐标是什么？</li>
+        <li >为什么同一个向量的坐标会依赖所选基？</li>
+      </ol>
+      <p>第三问是今天的入口。向量本身不变，但用来描述它的参照系变了，所以坐标数组会变。</p>
+
+      <h3>2. 基向量怎样变</h3>
+      <p>设旧基为 \(\varepsilon_1,\dots,\varepsilon_n\)，新基为 \(\eta_1,\dots,\eta_n\)。把每个新基向量写成旧基的组合：</p>
+      <p class="formula-line">\[
+        \eta_j=a_{1j}\varepsilon_1+\cdots+a_{nj}\varepsilon_n.
+      \]</p>
+      <p>把这些系数按列排成矩阵 \(A=(a_{ij})\)，就得到</p>
+      <p class="formula-line key">\[
+        (\eta_1,\dots,\eta_n)
+        =(\varepsilon_1,\dots,\varepsilon_n)A.
+      \]</p>
+      <p>矩阵 \(A\) 叫作从旧基到新基的过渡矩阵。</p>
+
+      <div class="lesson-callout">
+        <strong>最容易忘的一句话</strong>
+        <p>过渡矩阵的“列”对应新基向量在旧基中的坐标，不是反过来的行。</p>
+      </div>
+
+      <h3>3. 坐标怎样变</h3>
+      <p>同一个向量 \(\alpha\) 在旧基下的坐标为 \(X\)，在新基下的坐标为 \(Y\)：</p>
+      <p class="formula-line">\[
+        \alpha=(\varepsilon_1,\dots,\varepsilon_n)X
+        =(\eta_1,\dots,\eta_n)Y.
+      \]</p>
+      <p>代入基变换公式：</p>
+      <p class="formula-line">\[
+        (\varepsilon_1,\dots,\varepsilon_n)X
+        =(\varepsilon_1,\dots,\varepsilon_n)AY.
+      \]</p>
+      <p>由于旧基向量线性无关，两边对应坐标相等：</p>
+      <p class="formula-line key">\[
+        X=AY,\qquad Y=A^{-1}X.
+      \]</p>
+
+      <h3>4. 具体数字例子</h3>
+      <p>在 \(\mathbb R^2\) 中取旧标准基</p>
+      <p class="formula-line">\[
+        \varepsilon_1=(1,0),\qquad \varepsilon_2=(0,1),
+      \]</p>
+      <p>新基</p>
+      <p class="formula-line">\[
+        \eta_1=(1,1),\qquad \eta_2=(1,-1).
+      \]</p>
+      <p>因为</p>
+      <p class="formula-line">\[
+        \eta_1=\varepsilon_1+\varepsilon_2,\qquad
+        \eta_2=\varepsilon_1-\varepsilon_2,
+      \]</p>
+      <p>所以过渡矩阵</p>
+      <p class="formula-line">\[
+        A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+      \]</p>
+      <p>它的逆矩阵为</p>
+      <p class="formula-line">\[
+        A^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+      \]</p>
+      <p>取向量 \(\alpha=(3,1)\)。它在旧基下的坐标 \(X=(3,1)^T\)，在新基下的坐标</p>
+      <p class="formula-line">\[
+        Y=A^{-1}X
+        =\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+        \begin{pmatrix}3\\1\end{pmatrix}
+        =\begin{pmatrix}2\\1\end{pmatrix}.
+      \]</p>
+      <p>验算：\(2\eta_1+1\eta_2=2(1,1)+(1,-1)=(3,1)=\alpha\)。</p>
+
+      <h3>5. 考场计算流程</h3>
+      <ol>
+        <li>先写清新基每个向量怎样由旧基表示。</li>
+        <li>把系数按列排成过渡矩阵 \(A\)。</li>
+        <li>分清题目给的是新坐标还是旧坐标。</li>
+        <li>若求新坐标，用 \(Y=A^{-1}X\)；若求旧坐标，用 \(X=AY\)。</li>
+        <li>最后用基向量组合回代，检查结果是否还原原向量。</li>
+      </ol>
+
+      <h3>6. 常见考法</h3>
+      <ul>
+        <li>由两组基求过渡矩阵。</li>
+        <li>已知一个坐标求另一个坐标。</li>
+        <li>验证两个过渡矩阵互为逆矩阵。</li>
+        <li>证明两组基之间的过渡矩阵一定可逆。</li>
+      </ul>
+
+      <h3>7. 易错点</h3>
+      <ul class="error-list">
+        <li>把新基向量按行放入矩阵，导致转置错误。</li>
+        <li>把 \(X=AY\) 与 \(Y=AX\) 混淆。</li>
+        <li>题目说“从基 \(\varepsilon\) 到基 \(\eta\)”时，误以为 \(A\) 的列是 \(\varepsilon_j\) 在 \(\eta\) 下的坐标。</li>
+        <li>计算 \(A^{-1}\) 后没有回代检查。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与常用结论</strong>
+        <ul>
+          <li>过渡矩阵可逆，因为两组基能互相线性表示。</li>
+          <li>反向基变换使用 \(A^{-1}\)，所以坐标同时按相反方向换算。</li>
+          <li>具体题先用两三个基向量的组合验算，比只盯抽象公式更稳。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout supplement">
+        <strong>课件主线之外 / 延伸方法</strong>
+        <p>二维题也可以先列线性方程组直接解新坐标；矩阵法在维数提高后更快。考试若推不出 \(A\) 的方向，先用一个具体向量代入，能快速排除 \(A\) 与 \(A^{-1}\) 写反。</p>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>第十一次作业第 9(1,2) 题。</strong></p>
+      <p>每题先写清旧基、新基及过渡矩阵方向，再做矩阵乘法或求逆。提交检查时请保留：基变换公式、过渡矩阵、坐标换算公式和最后回代验算。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · HS3</p>
+        <h2>睡前只抓住“基变，坐标反着变”</h2>
+      </div>
+      <p>向量本身不变。旧基换成新基后，基向量按过渡矩阵 \(A\) 变化，坐标则要通过 \(A\) 或 \(A^{-1}\) 跟着换算。</p>
+      <p class="formula-line">\[
+        (\eta_1,\dots,\eta_n)
+        =(\varepsilon_1,\dots,\varepsilon_n)A,
+        \qquad X=AY,\qquad Y=A^{-1}X.
+      \]</p>
+
+      <h3>白话复述</h3>
+      <ol>
+        <li>把新基向量写成旧基的线性组合。</li>
+        <li>系数按列排成过渡矩阵。</li>
+        <li>同一个向量分别按两组基展开，得到两组坐标。</li>
+        <li>两组展开相等，因此旧坐标等于 \(A\) 乘新坐标。</li>
+      </ol>
+
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>若 \((\eta_1,\eta_2)=(\varepsilon_1,\varepsilon_2)A\)，矩阵 \(A\) 的每一列表示什么？</li>
+        <li>为什么求新坐标时用 \(A^{-1}X\)？</li>
+        <li>用什么方法检查坐标换算没有写反？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① 新基向量在旧基下的坐标；② 从 \(X=AY\) 解出 \(Y\)；③ 把新坐标按新基向量组合，检查能否还原同一个向量。</p>
+      </details>
+
+      <div class="lesson-callout">
+        <strong>回访前期错题</strong>
+        <p>再抽查一次：线性空间八条运算律的三组分类、线性相关必含零向量的结论，以及“能够张成不等于线性无关”。</p>
+      </div>
+    `
   }
 };
