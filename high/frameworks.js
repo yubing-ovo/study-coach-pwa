@@ -12,7 +12,7 @@ const mindMapData = [
         title: "线性空间",
         question: "为什么向量、矩阵和多项式可以放进同一套加法与数乘语言？",
         formula: "\\(\\alpha,\\beta\\in V:\\quad \\alpha+\\beta\\in V,\\quad k\\alpha\\in V\\)",
-        bridge: "先验证八条运算律，再从公理推出零向量、负向量和 0α=0 等基本结论。",
+        bridge: "先验证八条运算律，再从公理推出零向量、负向量和 \\(0\\alpha=0\\) 等基本结论。",
         sections: ["§1", "§2"]
       },
       {
@@ -81,7 +81,7 @@ const mindMapData = [
         title: "子空间的交与和",
         page: "P188—190",
         nodes: ["交集", "和空间", "维数公式"],
-        exam: "dim(W₁+W₂)=dimW₁+dimW₂−dim(W₁∩W₂)。"
+        exam: "\\(\\dim(W_1+W_2)=\\dim W_1+\\dim W_2-\\dim(W_1\\cap W_2)\\)。"
       },
       {
         code: "§7",
@@ -153,7 +153,7 @@ const mindMapData = [
         code: "§1",
         title: "线性变换的定义",
         page: "P195—196",
-        nodes: ["T(α+β)=Tα+Tβ", "T(kα)=kTα", "零变换、恒等变换", "数乘变换"],
+        nodes: ["\\(T(\\alpha+\\beta)=T\\alpha+T\\beta\\)", "\\(T(k\\alpha)=kT\\alpha\\)", "零变换、恒等变换", "数乘变换"],
         exam: "用两个等式验证变换是否线性。"
       },
       {
@@ -174,28 +174,28 @@ const mindMapData = [
         code: "§4",
         title: "特征值与特征向量",
         page: "P204—208",
-        nodes: ["Tα=λα", "特征多项式 det(λE−A)", "特征子空间", "特征值性质"],
+        nodes: ["\\(T\\alpha=\\lambda\\alpha\\)", "特征多项式 \\(\\det(\\lambda E-A)\\)", "特征子空间", "特征值性质"],
         exam: "先求特征多项式，再逐个解齐次方程组。"
       },
       {
         code: "§5",
         title: "对角矩阵",
         page: "P209—212",
-        nodes: ["n 个线性无关特征向量", "不同特征值特征向量无关", "重根看几何重数"],
+        nodes: ["\\(n\\) 个线性无关特征向量", "不同特征值特征向量无关", "重根看几何重数"],
         exam: "不能只看“有重根”就判不可对角化。"
       },
       {
         code: "§6",
         title: "值域与核",
         page: "P213—216",
-        nodes: ["Im T", "ker T", "秩", "零度", "秩—零度定理"],
-        exam: "dimV=rankT+nullityT。"
+        nodes: ["\\(\\operatorname{Im}T\\)", "\\(\\ker T\\)", "秩", "零度", "秩—零度定理"],
+        exam: "\\(\\dim V=\\operatorname{rank}T+\\operatorname{nullity}T\\)。"
       },
       {
         code: "§7",
         title: "不变子空间",
         page: "P217—220",
-        nodes: ["T(W)⊆W", "特征子空间", "不变子空间与分块矩阵"],
+        nodes: ["\\(T(W)\\subseteq W\\)", "特征子空间", "不变子空间与分块矩阵"],
         exam: "检查 W 中向量变换后是否仍落在 W。"
       },
       {
@@ -210,7 +210,7 @@ const mindMapData = [
         title: "最小多项式",
         page: "P229—235",
         nodes: ["零化多项式", "最小多项式唯一", "整除特征多项式", "对角化判定"],
-        exam: "复矩阵可对角化 ⇔ 最小多项式无重根。"
+        exam: "复矩阵可对角化 \\(\\iff\\) 最小多项式无重根。"
       }
     ]
   }
