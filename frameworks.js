@@ -12,7 +12,7 @@ const mindMapData = [
         title: "局部变化量",
         question: "自变量动一点，函数值的变化怎样拆出可控制的线性主部？",
         formula: "\\(\\Delta y=A\\Delta x+o(\\Delta x)\\)",
-        bridge: "一元函数中 A 只能是 f′(x₀)，所以“可微”与“可导”等价。",
+        bridge: "一元函数中 \(A=f'(x_0)\)，所以“可微”与“可导”等价。",
         sections: ["5.1.1", "5.1.2"]
       },
       {
@@ -53,8 +53,8 @@ const mindMapData = [
         code: "5.1.1",
         title: "微分的定义",
         page: "P150—151",
-        nodes: ["Δy = AΔx + o(Δx)", "A 是线性主部系数", "一元函数可微 ⇔ 可导", "dy = f′(x₀)dx"],
-        exam: "求某点微分、判断可微、比较 Δy 与 dy。"
+        nodes: ["\\(\\Delta y=A\\Delta x+o(\\Delta x)\\)", "\\(A\\) 是线性主部系数", "一元函数可微 \\(\\Leftrightarrow\\) 可导", "\\(dy=f'(x_0)\\,dx\\)"],
+        exam: "求某点微分、判断可微、比较 \\(\\Delta y\\) 与 \\(dy\\)。"
       },
       {
         code: "5.1.2",
@@ -67,14 +67,14 @@ const mindMapData = [
         code: "5.1.3",
         title: "高阶微分",
         page: "P153—154",
-        nodes: ["普通变量 d²y=f″(x)dx²", "高阶形式一般不变", "复合变量额外项"],
+        nodes: ["普通变量 \\(d^2y=f''(x)\\,dx^2\\)", "高阶形式一般不保持", "复合变量额外项"],
         exam: "区分普通变量与复合变量的高阶微分。"
       },
       {
         code: "5.2.1",
         title: "带 Peano 余项的 Taylor 公式",
         page: "P154—159",
-        nodes: ["Taylor 多项式", "系数 aₖ=f⁽ᵏ⁾(x₀)/k!", "常用 Maclaurin 展开", "指定阶展开"],
+        nodes: ["Taylor 多项式", "系数 \\(a_k=\\dfrac{f^{(k)}(x_0)}{k!}\\)", "常用 Maclaurin 展开", "指定阶展开"],
         exam: "求极限、展开函数、比较首项。"
       },
       {
@@ -147,21 +147,21 @@ const mindMapData = [
         code: "6.1",
         title: "不定积分的概念",
         page: "P167—171",
-        nodes: ["原函数族", "∫f(x)dx=F(x)+C", "12 个基本积分公式", "线性性质"],
+        nodes: ["原函数族", "\\(\\displaystyle\\int f(x)\\,dx=F(x)+C\\)", "12 个基本积分公式", "线性性质"],
         exam: "基础积分、代数变形、分段函数连续性。"
       },
       {
         code: "6.2.1（二）",
         title: "第一换元积分法",
         page: "P172—177",
-        nodes: ["凑微分", "∫g(φ(x))φ′(x)dx", "结构识别", "代回变量"],
+        nodes: ["凑微分", "\\(\\displaystyle\\int g(\\varphi(x))\\varphi'(x)\\,dx\\)", "结构识别", "代回变量"],
         exam: "复合函数、线性内层、对数与指数结构。"
       },
       {
         code: "6.2.2",
         title: "分部积分法",
         page: "P177—180",
-        nodes: ["∫u dv=uv−∫v du", "选择 u 与 dv", "循环积分", "递推积分"],
+        nodes: ["\\(\\displaystyle\\int u\\,dv=uv-\\int v\\,du\\)", "选择 \\(u\\) 与 \\(dv\\)", "循环积分", "递推积分"],
         exam: "幂×指数/三角、反三角、对数、循环型。"
       },
       {
@@ -261,7 +261,7 @@ const mindMapData = [
         code: "7.3①",
         title: "变上限积分与微积分基本定理",
         page: "P203—209",
-        nodes: ["F(x)=∫ₐˣf(t)dt", "变上限求导", "原函数存在", "Newton–Leibniz"],
+        nodes: ["\\(F(x)=\\displaystyle\\int_a^x f(t)\\,dt\\)", "变上限求导", "原函数存在", "Newton–Leibniz"],
         exam: "变上限积分求导、洛必达、定积分计算。"
       },
       {

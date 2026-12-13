@@ -524,7 +524,7 @@ function renderToday() {
         <strong>${task.type} · ${escapeHtml(task.label)}</strong>
         <small>${complete ? "这一步已拿下，继续下一项" : "完成这一小步再继续"}</small>
       </span>
-      <span class="task-minutes">${task.minutes}′</span>
+      <span class="task-minutes">${task.minutes} 分</span>
     `;
     button.addEventListener("click", () => toggleTask(day.date, task.id));
     taskList.appendChild(button);

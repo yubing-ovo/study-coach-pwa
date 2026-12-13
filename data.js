@@ -10,7 +10,7 @@ const studyPlan = [
     goal: "完成微分定义、公式、高阶微分与线性近似，开始作业 5.1。",
     homework: "作业 5.1 第 3(2)、4(1)、4(2) 题。",
     tasks: [
-      { id: "review", type: "复习", minutes: 10, label: "雪球复习 D1：分清 $Δy$ 与 $dy$，写出 $dy=f'(x_0)dx$。" },
+      { id: "review", type: "复习", minutes: 10, label: "雪球复习 D1：分清 $\Delta y$ 与 $dy$，写出 $dy=f'(x_0)dx$。" },
       { id: "rules", type: "新学", minutes: 20, label: "基本微分公式与四则运算；先求导，再乘 $dx$。" },
       { id: "high", type: "新学", minutes: 15, label: "一阶形式不变性与高阶微分 $d^2y=f''(x)dx^2$。" },
       { id: "homework", type: "作业", minutes: 25, label: "完成 5.1 第 3(2)、4 题，重点检查正负号。" },
@@ -44,7 +44,7 @@ const studyPlan = [
     goal: "合并补齐 12/11—12/13：微分运算、线性近似、Taylor 多项式、Peano 余项、常用展开与作业。",
     homework: "5.1 第 3(2)、4(1)(2)；5.2 第 2(1,3—7)、4(2,5,6)、5(1)、6(5,6)。",
     tasks: [
-      { id: "review", type: "复习", minutes: 15, label: "滚动复习：$Δy$ 与 $dy$、微分公式、一阶形式不变和高阶微分。" },
+      { id: "review", type: "复习", minutes: 15, label: "滚动复习：$\Delta y$ 与 $dy$、微分公式、一阶形式不变和高阶微分。" },
       { id: "differential", type: "新学", minutes: 30, label: "微分四则运算、复合函数微分和线性近似的偏差方向。" },
       { id: "taylor", type: "新学", minutes: 30, label: "Taylor 多项式、系数匹配和 Peano 余项。" },
       { id: "forms", type: "新学", minutes: 30, label: "八个 Maclaurin 展开、间接展开与阶数选择。" },

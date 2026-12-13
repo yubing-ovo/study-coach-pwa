@@ -81,7 +81,7 @@ const dailyContent = {
       <div class="lesson-callout supplement">
         <strong>课件补充与二级结论</strong>
         <ul>
-          <li>一元函数可微 ⇔ 可导。</li>
+          <li>一元函数可微 \(\Leftrightarrow\) 可导。</li>
           <li>切线近似：\(f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x\)。</li>
           <li>微商记号：\(\dfrac{dy}{dx}=f'(x_0)\)。</li>
         </ul>
@@ -129,8 +129,8 @@ const dailyContent = {
       "分清一阶形式不变与高阶微分的一般规律。",
       "完成作业 5.1，并讲清线性近似为何偏大或偏小。"
     ],
-    mustKnow: "核心公式：$dy=f'(x_0)dx$；线性近似：$f(x_0+Δx)≈f(x_0)+f'(x_0)Δx$。",
-    warning: "最容易错的是漏乘 $dx$、把 $Δx$ 的正负写反，以及把一阶形式不变性错误套到高阶。",
+    mustKnow: "核心公式：$dy=f'(x_0)dx$；线性近似：$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。",
+    warning: "最容易错的是漏乘 $dx$、把 $\Delta x$ 的正负写反，以及把一阶形式不变性错误套到高阶。",
     lecture: String.raw`
       <div class="lesson-lead">
         <p class="eyebrow">TODAY'S LESSON · D2</p>
@@ -271,7 +271,7 @@ const dailyContent = {
 
       <h3>现在开始：今日作业</h3>
       <p><strong>习题 5.1 第 3(2)、4(1)、4(2)。</strong>先独立写关键步骤，再展开上文答案检查。</p>
-      <p>提交检查时只写三行：①我选的 $x_0$ 和 $Δx$；②我求得的导数；③我不确定的一步。</p>
+      <p>提交检查时只写三行：①我选的 $x_0$ 和 $\Delta x$；②我求得的导数；③我不确定的一步。</p>
     `,
     review: String.raw`
       <div class="lesson-lead compact">
@@ -712,7 +712,7 @@ const dailyContent = {
     "再建立 Taylor 多项式与 Peano 余项的完整逻辑。",
     "最后完成 5.1、5.2 指定作业并做闭卷检查。"
   ];
-  target.mustKnow = "主公式：dy=f'(x₀)dx；Taylor 多项式系数 aₖ=f⁽ᵏ⁾(x₀)/k!；Peano 余项为 o((x−x₀)ⁿ)。";
+  target.mustKnow = "主公式：$dy=f'(x_0)\\,dx$；Taylor 多项式系数 $a_k=\\dfrac{f^{(k)}(x_0)}{k!}$；Peano 余项为 $o\\bigl((x-x_0)^n\\bigr)$。";
   target.warning = "今天内容多，必须按四段执行：微分 → Taylor 构造 → 八个展开 → 作业。不能只看讲义跳过动手计算。";
   target.lecture = String.raw`
     <div class="lesson-lead">
