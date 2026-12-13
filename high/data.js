@@ -35,20 +35,22 @@ const studyPlan = [
   },
   {
     date: "2026-12-13",
-    id: "HS2",
+    id: "HS-CATCHUP",
     chapter: "hs6",
     chapterName: "第 6 章 · 线性空间",
-    title: "维数、基与坐标",
+    title: "三天合并日 · 从线性空间到基",
     load: "高",
-    minutes: 70,
-    goal: "掌握线性相关、线性无关、基、维数和坐标，能够从定义出发判断。",
-    homework: "第十一次作业 8(2,3)、10：矩阵空间基与维数、向量组秩。",
+    minutes: 150,
+    goal: "合并补齐 12/11—12/13：映射、线性空间、线性相关、基、维数、坐标及第十一次作业。",
+    homework: "第十一次作业 3(1,3,7,8)、8(2,3)、10。",
     tasks: [
-      { id: "review", type: "复习", minutes: 8, label: "抽查线性空间定义和封闭性。" },
-      { id: "dependence", type: "新学", minutes: 20, label: "线性组合与线性相关性的定义。" },
-      { id: "basis", type: "新学", minutes: 15, label: "基、维数和坐标的相互关系。" },
-      { id: "practice", type: "练习", minutes: 17, label: "用具体向量组判断线性相关并求一组基。" },
-      { id: "check", type: "检查", minutes: 10, label: "复述：维数为什么与基的选择无关。" }
+      { id: "review", type: "复习", minutes: 15, label: "滚动复习：单射、满射、双射和线性空间八条运算律。" },
+      { id: "linear-space", type: "新学", minutes: 25, label: "线性空间定义、零元素、负元素与自定义运算陷阱。" },
+      { id: "homework3", type: "作业", minutes: 30, label: "完成第十一次作业 3(1,3,7,8)。" },
+      { id: "dependence", type: "新学", minutes: 20, label: "线性组合、线性相关与线性无关。" },
+      { id: "basis", type: "新学", minutes: 25, label: "基、维数、坐标及矩阵空间的基。" },
+      { id: "homework8", type: "作业", minutes: 25, label: "完成第十一次作业 8(2,3)、10。" },
+      { id: "check", type: "检查", minutes: 10, label: "闭卷复述线性空间判定、线性无关和基的判定。" }
     ]
   },
   {

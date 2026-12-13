@@ -25,7 +25,7 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
 const defaultState = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   completed: {},
   reinforced: {},
   activeDate: null,
@@ -43,6 +43,9 @@ const defaultState = {
     studyTime: "19:30",
     reviewTime: "22:15",
     notifications: false
+  },
+  migrations: {
+    catchUp20261213: false
   },
   lastNotified: {}
 };
@@ -199,13 +202,16 @@ function normalizeState(value) {
   const source = isPlainObject(value) ? value : {};
   const reinforcedIds = new Set(reinforcementItems.map((item) => String(item.id)));
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     completed: normalizeCompleted(source.completed),
     reinforced: normalizeTrueMap(source.reinforced, reinforcedIds),
     activeDate: validPlanDate(source.activeDate) ? source.activeDate : null,
     reviews: normalizeReviews(source.reviews),
     ui: normalizeUi(source.ui),
     settings: normalizeSettings(source.settings),
+    migrations: {
+      catchUp20261213: source.migrations?.catchUp20261213 === true
+    },
     lastNotified: normalizeLastNotified(source.lastNotified)
   };
 }
@@ -222,6 +228,17 @@ function loadState() {
 function saveState() {
   state.activeDate = activeDate;
   return safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+}
+
+function applyCatchUpCompletionMigration() {
+  if (state.migrations?.catchUp20261213) return;
+  ["2026-12-11", "2026-12-12"].forEach((date) => {
+    const day = studyPlan.find((item) => item.date === date);
+    if (!day) return;
+    state.completed[date] = Object.fromEntries(day.tasks.map((task) => [String(task.id), true]));
+  });
+  state.migrations = { ...(state.migrations || {}), catchUp20261213: true };
+  saveState();
 }
 
 function saveUiState(patch = {}, force = false) {
@@ -1367,6 +1384,7 @@ function init() {
     activeDate = requestedDate;
   }
   bindEvents();
+  applyCatchUpCompletionMigration();
   if (["maps", "theorems"].includes(params.get("reinforce"))) {
     reinforcementMode = params.get("reinforce");
     state.ui.reinforcementMode = reinforcementMode;

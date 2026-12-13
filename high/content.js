@@ -582,3 +582,125 @@ const dailyContent = {
     `
   }
 };
+
+(() => {
+  const target = dailyContent["2026-12-13"];
+  const missedFirst = dailyContent["2026-12-11"];
+  const missedSecond = dailyContent["2026-12-12"];
+  const originalToday = { lecture: target.lecture, review: target.review };
+  const archiveFirstLecture = missedFirst.lecture
+    .replaceAll("今天", "12月11日")
+    .replaceAll("明天", "12月12日");
+  const archiveFirstReview = missedFirst.review
+    .replaceAll("今天", "12月11日")
+    .replaceAll("明天", "12月12日");
+  const archiveSecondLecture = missedSecond.lecture
+    .replaceAll("今天", "12月12日")
+    .replaceAll("明天", "12月13日");
+  const archiveSecondReview = missedSecond.review
+    .replaceAll("今天", "12月12日")
+    .replaceAll("明天", "12月13日");
+
+  target.title = "三天合并日 · 从线性空间到基";
+  target.focus = [
+    "补齐映射、线性空间定义、八条运算律和自定义运算陷阱。",
+    "掌握线性相关、基、维数、坐标与矩阵空间的基。",
+    "完成第十一次作业 3(1,3,7,8)、8(2,3)、10。"
+  ];
+  target.mustKnow = "线性空间 = 集合 + 加法 + 数乘 + 八条运算律；n 维空间中任意 n 个线性无关向量都构成基。";
+  target.warning = "今天先按定义判断，再算基和维数。不能只凭“看起来像向量”就认为构成线性空间。";
+  target.lecture = String.raw`
+    <div class="lesson-lead">
+      <p class="eyebrow">CATCH-UP DAY · 12 月 13 日</p>
+      <h2>三天合并：从映射、线性空间到基与坐标</h2>
+      <p>今天把 12/11、12/12、12/13 的高代内容合并为一条主线。前两天的 App 任务已按补登处理标记完成，今天的知识仍要实际学习和完成作业。</p>
+    </div>
+
+    <div class="lesson-priority">
+      <h3>今天只按四段推进</h3>
+      <ol>
+        <li><strong>第一段：</strong>集合、映射、单射、满射、双射。</li>
+        <li><strong>第二段：</strong>线性空间定义、八条运算律和作业 3(1,3,7,8)。</li>
+        <li><strong>第三段：</strong>线性相关、线性无关、基、维数和坐标。</li>
+        <li><strong>第四段：</strong>矩阵空间基与维数，完成作业 8(2,3)、10。</li>
+      </ol>
+    </div>
+
+    <div class="lesson-callout">
+      <strong>本节定理与概念清单</strong>
+      <ul>
+        <li>双射 = 单射 + 满射。</li>
+        <li>线性空间必须对向量加法和数量乘法都封闭，并满足八条运算律。</li>
+        <li>向量组线性无关 ⇔ 零向量的线性表示唯一。</li>
+        <li>基 = 线性无关 + 能表示整个空间。</li>
+        <li>\(n\) 维空间中任意 \(n\) 个线性无关向量都构成一组基。</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>第一部分 · 12/11 映射与线性空间</h2>
+      ${archiveFirstLecture}
+    </section>
+
+    <section>
+      <h2>第二部分 · 12/12 线性空间轻量复盘</h2>
+      ${archiveSecondLecture}
+    </section>
+
+    <section>
+      <h2>第三部分 · 维数、基与坐标</h2>
+      ${originalToday.lecture}
+    </section>
+
+    <div class="lesson-callout supplement">
+      <strong>课件补充与常用二级结论</strong>
+      <ul>
+        <li>零向量唯一，每个向量的负向量唯一。</li>
+        <li>\(0\alpha=0\)、\(k0=0\)、\((-1)\alpha=-\alpha\)。</li>
+        <li>含零向量的向量组必线性相关。</li>
+        <li>向量组能张成整个空间，不等于它线性无关；两条件同时成立才是基。</li>
+        <li>对称矩阵、反对称矩阵、上三角矩阵的维数由自由位置数决定。</li>
+      </ul>
+    </div>
+
+    <div class="lesson-callout">
+      <strong>今日易错点汇总</strong>
+      <ul>
+        <li>只检查加法，不检查数乘。</li>
+        <li>把自定义运算中的零元素默认写成数字 0。</li>
+        <li>把单射和满射混淆。</li>
+        <li>把“能张成空间”误认为“线性无关”。</li>
+        <li>矩阵空间的基漏写某些自由位置。</li>
+        <li>判断子空间时只说“显然”，不写封闭性。</li>
+      </ul>
+    </div>
+
+    <h3>现在开始：今日作业</h3>
+    <p><strong>每题先写定义入口，再看答案或教师提示。</strong></p>
+    <ol>
+      <li>第十一次作业 3(1,3,7,8)：按定义判断是否构成线性空间。</li>
+      <li>第十一次作业 8(2,3)：写出矩阵空间的基与维数。</li>
+      <li>第十一次作业 10：求向量组的秩或相关结论。</li>
+    </ol>
+    <p>提交时写：①集合与两种运算；②最可能违反的运算律或最关键的基；③完整检查入口。</p>
+  `;
+
+  target.review = String.raw`
+    <div class="lesson-lead compact">
+      <p class="eyebrow">CATCH-UP REVIEW</p>
+      <h2>三天内容的睡前压缩回顾</h2>
+    </div>
+    ${archiveFirstReview}
+    ${archiveSecondReview}
+    ${originalToday.review}
+    <div class="lesson-callout">
+      <strong>今晚最终闭卷自测</strong>
+      <ol>
+        <li>用三句话写完整线性空间定义。</li>
+        <li>说明双射为什么等于单射加满射。</li>
+        <li>说明线性无关与能张成空间分别解决什么问题。</li>
+        <li>写出对称矩阵、反对称矩阵、上三角矩阵的维数。</li>
+      </ol>
+    </div>
+  `;
+})();

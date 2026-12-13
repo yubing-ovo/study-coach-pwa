@@ -687,3 +687,125 @@ const dailyContent = {
     `
   }
 };
+
+(() => {
+  const target = dailyContent["2026-12-13"];
+  const missedFirst = dailyContent["2026-12-11"];
+  const missedSecond = dailyContent["2026-12-12"];
+  const originalToday = { lecture: target.lecture, review: target.review };
+  const archiveFirstLecture = missedFirst.lecture
+    .replaceAll("今天", "12月11日")
+    .replaceAll("明天", "12月12日");
+  const archiveFirstReview = missedFirst.review
+    .replaceAll("今天", "12月11日")
+    .replaceAll("明天", "12月12日");
+  const archiveSecondLecture = missedSecond.lecture
+    .replaceAll("今天", "12月12日")
+    .replaceAll("明天", "12月13日");
+  const archiveSecondReview = missedSecond.review
+    .replaceAll("今天", "12月12日")
+    .replaceAll("明天", "12月13日");
+
+  target.title = "三天合并日 · 微分与 Taylor";
+  target.focus = [
+    "先补齐微分运算、一阶形式不变、高阶微分和线性近似。",
+    "再建立 Taylor 多项式与 Peano 余项的完整逻辑。",
+    "最后完成 5.1、5.2 指定作业并做闭卷检查。"
+  ];
+  target.mustKnow = "主公式：dy=f'(x₀)dx；Taylor 多项式系数 aₖ=f⁽ᵏ⁾(x₀)/k!；Peano 余项为 o((x−x₀)ⁿ)。";
+  target.warning = "今天内容多，必须按四段执行：微分 → Taylor 构造 → 八个展开 → 作业。不能只看讲义跳过动手计算。";
+  target.lecture = String.raw`
+    <div class="lesson-lead">
+      <p class="eyebrow">CATCH-UP DAY · 12 月 13 日</p>
+      <h2>三天合并：从微分一路走到 Taylor 展开</h2>
+      <p>今天把 12/11、12/12、12/13 的数分内容合并为一条完整主线。前两天的 App 任务已按补登处理标记完成，今天的知识仍需实际学习和做题。</p>
+    </div>
+
+    <div class="lesson-priority">
+      <h3>今天只按四段推进</h3>
+      <ol>
+        <li><strong>第一段：</strong>微分概念、公式、一阶形式不变、高阶微分和线性近似。</li>
+        <li><strong>第二段：</strong>从切线升级到 Taylor 多项式，理解系数为什么除以 \(k!\)。</li>
+        <li><strong>第三段：</strong>Peano 余项、八个 Maclaurin 展开、间接展开和 Taylor 求极限。</li>
+        <li><strong>第四段：</strong>完成 5.1、5.2 指定作业，最后做闭卷检查。</li>
+      </ol>
+    </div>
+
+    <div class="lesson-callout">
+      <strong>本节定理与结论清单</strong>
+      <ul>
+        <li>微分定义：\(\Delta y=A\Delta x+o(\Delta x)\)。</li>
+        <li>微分公式：\(dy=f'(x_0)dx\)，其中 \(dx=\Delta x\)。</li>
+        <li>一阶微分形式不变；高阶微分一般不具有形式不变性。</li>
+        <li>Taylor 多项式：\(T_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k\)。</li>
+        <li>Peano 余项：\(f(x)=T_n(x)+o((x-x_0)^n)\)。</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>第一部分 · 12/11 微分运算与线性近似</h2>
+      ${archiveFirstLecture}
+    </section>
+
+    <section>
+      <h2>第二部分 · 12/12 Taylor 公式直觉</h2>
+      ${archiveSecondLecture}
+    </section>
+
+    <section>
+      <h2>第三部分 · Taylor 多项式、Peano 余项与常用展开</h2>
+      ${originalToday.lecture}
+    </section>
+
+    <div class="lesson-callout supplement">
+      <strong>课件补充与常用二级结论</strong>
+      <ul>
+        <li>一元函数可微与可导等价。</li>
+        <li>一阶形式不变，但高阶微分遇到复合变量时会产生额外项。</li>
+        <li>切线估计偏差方向由二阶导数符号决定。</li>
+        <li>Taylor 多项式在给定展开点和阶数下唯一。</li>
+        <li>求 Taylor 极限时，分子分母要展开到第一个不消去的非零项。</li>
+      </ul>
+    </div>
+
+    <div class="lesson-callout">
+      <strong>今日易错点汇总</strong>
+      <ul>
+        <li>\(dy=f'(x_0)dx\) 漏写 \(dx\)。</li>
+        <li>把 \(\Delta y\) 当成 \(dy\)。</li>
+        <li>把高阶微分继续套用一阶形式不变。</li>
+        <li>线性近似中把负步长方向写反。</li>
+        <li>Taylor 系数忘除 \(k!\)。</li>
+        <li>Peano 余项的阶数写错。</li>
+        <li>展开时只展开分子，没比较分母的最低阶。</li>
+      </ul>
+    </div>
+
+    <h3>现在开始：今日作业</h3>
+    <p><strong>先独立写，再看讲义中的答案细节。</strong></p>
+    <ol>
+      <li>5.1 第 3(2)、4(1)、4(2)。</li>
+      <li>5.2 第 2(1,3—7)、4(2,5,6)、5(1)、6(5,6)。</li>
+    </ol>
+    <p>每题提交时只写：①方法入口；②关键中间式；③最不确定的一步。</p>
+  `;
+
+  target.review = String.raw`
+    <div class="lesson-lead compact">
+      <p class="eyebrow">CATCH-UP REVIEW</p>
+      <h2>三天内容的睡前压缩回顾</h2>
+    </div>
+    ${archiveFirstReview}
+    ${archiveSecondReview}
+    ${originalToday.review}
+    <div class="lesson-callout">
+      <strong>今晚最终闭卷自测</strong>
+      <ol>
+        <li>写出微分的定义、公式，并说明 \(\Delta y-dy\) 为什么是 \(o(\Delta x)\)。</li>
+        <li>写出 Taylor 多项式并解释系数为什么除以 \(k!\)。</li>
+        <li>默写 \(e^x,\sin x,\cos x,\ln(1+x)\) 的前三项展开。</li>
+        <li>用一句话说明 Peano 余项适合什么题型。</li>
+      </ol>
+    </div>
+  `;
+})();

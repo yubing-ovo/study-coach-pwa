@@ -35,20 +35,23 @@ const studyPlan = [
   },
   {
     date: "2026-12-13",
-    id: "M2",
+    id: "M-CATCHUP",
     chapter: "ch5",
     chapterName: "第 5 章 · 微分与 Taylor",
-    title: "Peano 余项与 Maclaurin 展开",
+    title: "三天合并日 · 微分与 Taylor",
     load: "高",
-    minutes: 120,
-    goal: "掌握 Taylor 多项式、Peano 余项、常用展开与指定阶展开。",
-    homework: "5.2 第 2、4、5、6 题指定小题。",
+    minutes: 185,
+    goal: "合并补齐 12/11—12/13：微分运算、线性近似、Taylor 多项式、Peano 余项、常用展开与作业。",
+    homework: "5.1 第 3(2)、4(1)(2)；5.2 第 2(1,3—7)、4(2,5,6)、5(1)、6(5,6)。",
     tasks: [
-      { id: "review", type: "复习", minutes: 12, label: "雪球复习 M1：微分公式与高阶微分。" },
-      { id: "construct", type: "新学", minutes: 25, label: "由导数匹配推导 $a_k=f^{(k)}(x_0)/k!$。" },
-      { id: "forms", type: "新学", minutes: 28, label: "常用 Maclaurin 展开与间接展开。" },
-      { id: "limits", type: "练习", minutes: 35, label: "指定阶展开与 Taylor 求极限。" },
-      { id: "homework", type: "作业", minutes: 20, label: "完成 5.2 第 2/4/5/6 题指定小题。" }
+      { id: "review", type: "复习", minutes: 15, label: "滚动复习：$Δy$ 与 $dy$、微分公式、一阶形式不变和高阶微分。" },
+      { id: "differential", type: "新学", minutes: 30, label: "微分四则运算、复合函数微分和线性近似的偏差方向。" },
+      { id: "taylor", type: "新学", minutes: 30, label: "Taylor 多项式、系数匹配和 Peano 余项。" },
+      { id: "forms", type: "新学", minutes: 30, label: "八个 Maclaurin 展开、间接展开与阶数选择。" },
+      { id: "limits", type: "练习", minutes: 25, label: "指定阶展开与 Taylor 求极限。" },
+      { id: "homework51", type: "作业", minutes: 15, label: "完成 5.1 第 3(2)、4(1)(2)。" },
+      { id: "homework52", type: "作业", minutes: 30, label: "完成 5.2 第 2(1,3—7)、4(2,5,6)、5(1)、6(5,6)。" },
+      { id: "check", type: "检查", minutes: 10, label: "闭卷复述 Taylor 系数、Peano 余项和常见展开。" }
     ]
   },
   {
