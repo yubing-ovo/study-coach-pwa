@@ -616,6 +616,15 @@ const dailyContent = {
       </div>
 
       <div class="lesson-callout">
+        <strong>个性化回看 · 来自 12 月 14 日的学习卡点</strong>
+        <ul>
+          <li>基变换公式 \((\eta_1,\dots,\eta_n)=(\varepsilon_1,\dots,\varepsilon_n)A\) 中，\(A\) 的列是新基向量在旧基下的坐标。</li>
+          <li>坐标变换统一记为 \(X=AY\)，其中 \(X\) 是旧坐标、\(Y\) 是新坐标；求新坐标用 \(Y=A^{-1}X\)。</li>
+          <li>每次换基计算后都用新基组合回代，检查能否还原原向量。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout">
         <strong>本节定理与概念清单</strong>
         <ul>
           <li>子空间是线性空间 \(V\) 的一个非空子集 \(W\)，并且按 \(V\) 中原有的加法和数乘仍构成线性空间。</li>
@@ -742,13 +751,14 @@ const dailyContent = {
       <div class="lesson-callout">
         <strong>个性化抽测 · 不看书回答</strong>
         <ol>
+          <li>过渡矩阵 \(A\) 的每一列表示什么？</li>
+          <li>已知旧坐标 \(X\) 求新坐标 \(Y\)，应使用哪个矩阵等式？</li>
           <li>判断子空间第一步最快检查哪个特殊元素？</li>
-          <li>要证明一个集合“不是子空间”，最少需要给什么？</li>
-          <li>为什么证明封闭时不能只取两个具体向量？</li>
+          <li>证明封闭时为什么不能只取两个具体向量？</li>
         </ol>
         <details class="answer-details">
           <summary>做完再展开</summary>
-          <p>① 零向量；② 一个落在集合外的具体反例；③ 子空间要求对所有元素都成立，具体例子只能证伪。</p>
+          <p>① 新基向量在旧基下的坐标；② \(X=AY\)，所以 \(Y=A^{-1}X\)；③ 零向量；④ 子空间要求对所有元素都成立，具体例子只能证伪。</p>
         </details>
       </div>
     `

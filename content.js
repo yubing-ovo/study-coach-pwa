@@ -721,6 +721,15 @@ const dailyContent = {
       </div>
 
       <div class="lesson-callout">
+        <strong>个性化回看 · 来自 12 月 14 日的学习卡点</strong>
+        <ul>
+          <li>\(o(\Delta x)\) 表示“比 \(\Delta x\) 更高阶的无穷小”，不等价于 \(\Delta x\)。</li>
+          <li>等价无穷小要求两个无穷小的比值极限为 \(1\)；高阶无穷小的比值极限为 \(0\)。</li>
+          <li>例如 \((\Delta x)^2=o(\Delta x)\)，而 \(\sin\Delta x\sim\Delta x\)，两者不能混写。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout">
         <strong>本节定理与公式清单</strong>
         <ul>
           <li>原函数：若 \(F'(x)=f(x)\)，则 \(F\) 是 \(f\) 的一个原函数。</li>
@@ -856,13 +865,14 @@ const dailyContent = {
       <div class="lesson-callout">
         <strong>个性化抽测 · 不看书回答</strong>
         <ol>
+          <li>为什么 \((\Delta x)^2=o(\Delta x)\)，却不能写成 \((\Delta x)^2\sim\Delta x\)？</li>
           <li>第一换元法的两个识别信号是什么？</li>
           <li>题目只有 \(x\)，但 \(u=x^2\) 的导数是 \(2x\)，系数怎样处理？</li>
           <li>不定积分结果最容易漏写的部分是什么？</li>
         </ol>
         <details class="answer-details">
           <summary>做完再展开</summary>
-          <p>① 内层函数与内层导数同时出现；② 先补成完整 \(du\)，再在外层乘对应倒数；③ 任意常数 \(C\)。</p>
+          <p>① 前者与 \(\Delta x\) 的比值趋于 \(0\)，后者要求比值趋于 \(1\)；② 内层函数与内层导数同时出现；③ 先补成完整 \(du\)，再在外层乘对应倒数；④ 任意常数 \(C\)。</p>
         </details>
       </div>
     `

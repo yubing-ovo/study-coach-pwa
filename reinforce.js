@@ -42,8 +42,18 @@ const reinforcementItems = [
     title: "12 月 14 日问答汇总：自动维护规则",
     priority: "中",
     source: "2026-12-14 · 学习系统问答",
-    question: "每天怎样自动维护？已有课程怎么办？问题汇总发布到哪里？",
-    knowledge: String.raw`每日维护固定在 Asia/Shanghai 凌晨 \(03{:}00\)；下一天已有课程时直接覆盖而不重复追加；当天数分、高代问题、纠错和卡点要汇总到对应 App 的“需要巩固”。`,
-    check: "不看书复述：执行时间、已有内容如何处理、问题汇总的去向，以及下一天备用课程包应包含哪些部分。"
+    question: "每天怎样启动维护？已有课程怎么办？问题汇总发布到哪里？",
+    knowledge: String.raw`不再按时间自动触发；用户在本维护对话发送“今天的学习结束”后立即开始。下一天已有课程时直接覆盖而不重复追加；当天问题、纠错和卡点要汇总到对应 App 的“需要巩固”。`,
+    check: "不看书复述：启动信号、已有内容如何处理、问题汇总的去向，以及下一天备用课程包应包含哪些部分。"
+  },
+  {
+    id: "math-daily-2026-12-14",
+    date: "2026-12-14",
+    title: "12 月 14 日问答汇总：高阶无穷小与等价无穷小",
+    priority: "高",
+    source: "2026-12-14 · 当日学习问题",
+    question: String.raw`为什么 \(o(\Delta x)\) 不能当成等价无穷小？`,
+    knowledge: String.raw`\(o(\Delta x)\) 是比 \(\Delta x\) 更高阶的无穷小，满足 \(\dfrac{o(\Delta x)}{\Delta x}\to0\)；等价无穷小要求两个量的比值趋于 \(1\)。`,
+    check: String.raw`分别求 \(\dfrac{(\Delta x)^2}{\Delta x}\) 与 \(\dfrac{\sin\Delta x}{\Delta x}\) 的极限，并说出哪一个表示 \(o(\Delta x)\)、哪一个表示等价无穷小。`
   }
 ];
