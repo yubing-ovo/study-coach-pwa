@@ -18,6 +18,16 @@ const reinforcementItems = [
     check: "不看书把八条规则分成三组。"
   },
   {
+    id: "high-linear-space-definition-1214",
+    date: "2026-12-14",
+    title: "线性空间定义的四件套",
+    priority: "高",
+    source: "2026-12-14 · 第六章 §2 概念卡点",
+    question: "为什么“一个集合里有向量”不等于“它是线性空间”？",
+    knowledge: String.raw`线性空间必须同时具备四件套：集合 \(V\)、封闭的加法、封闭的数乘、八条运算律。八条律按 \(4+2+2\) 记忆：加法四条、数乘两条、分配两条；零元素和负元素必须按实际定义寻找，不一定分别是数字 \(0\) 和相反数。`,
+    check: String.raw`分别判断：①平面第一象限是否是 \(\mathbb R^2\) 的子空间；②在 \(\mathbb R^+\) 上令 \(a\oplus b=ab,\ k\circ a=a^k\)，零元素和负元素各是什么。`
+  },
+  {
     id: "high-custom-scalar",
     title: "自定义数乘 \\(k\\circ\\alpha=\\alpha\\)",
     priority: "高",
