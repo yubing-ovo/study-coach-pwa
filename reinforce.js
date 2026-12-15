@@ -55,5 +55,75 @@ const reinforcementItems = [
     question: String.raw`为什么 \(o(\Delta x)\) 不能当成等价无穷小？`,
     knowledge: String.raw`\(o(\Delta x)\) 是比 \(\Delta x\) 更高阶的无穷小，满足 \(\dfrac{o(\Delta x)}{\Delta x}\to0\)；等价无穷小要求两个量的比值趋于 \(1\)。`,
     check: String.raw`分别求 \(\dfrac{(\Delta x)^2}{\Delta x}\) 与 \(\dfrac{\sin\Delta x}{\Delta x}\) 的极限，并说出哪一个表示 \(o(\Delta x)\)、哪一个表示等价无穷小。`
+  },
+  {
+    id: "math-taylor-ln-at-2-1215",
+    date: "2026-12-15",
+    title: String.raw`\(\ln x\) 在 \(x_0=2\) 处的 Taylor 展开`,
+    priority: "高",
+    source: "习题 5.2 第 5(1) 题",
+    question: String.raw`为什么不能直接把 \(\ln x\) 当成 \(\ln(1+x)\) 展开？`,
+    knowledge: String.raw`令 \(t=x-2\)，则 \(\ln x=\ln(2+t)=\ln2+\ln(1+t/2)\)；再令 \(u=(x-2)/2\) 代入 \(\ln(1+u)\)，所有高阶项必须写 \((x-2)^k\)。`,
+    check: String.raw`闭卷写出 \(\ln x=\ln2+\dfrac{x-2}{2}-\dfrac{(x-2)^2}{8}+\dfrac{(x-2)^3}{24}+\cdots+o((x-2)^n)\)，并说明余项中心为什么是 \(x-2\)。`
+  },
+  {
+    id: "math-cos3-sin3-expansion-1215",
+    date: "2026-12-15",
+    title: String.raw`\(\cos^3x+\sin^3x\) 的展开路线`,
+    priority: "高",
+    source: "习题 5.2 第 2(6) 题 · 当日追问",
+    question: String.raw`没学过三倍角公式时，怎样得到 \(\cos^3x+\sin^3x\) 的 Maclaurin 展开？`,
+    knowledge: String.raw`用立方和 \((c+s)(c^2-cs+s^2)=(c+s)(1-cs)\)，其中 \(c=\cos x,\ s=\sin x\)；再代入标准展开并逐项相乘。到五阶的结果是 \(1-\tfrac32x^2+x^3+\tfrac78x^4-\tfrac12x^5+o(x^5)\)。`,
+    check: String.raw`闭卷写出 \((c+s)(1-cs)\) 路线，并分 \(x^0,x^1,\ldots,x^5\) 合并系数；若题目要求任意 \(n\) 阶，必须另写通式，只写 \(o(x^5)\) 只是到五阶。`
+  },
+  {
+    id: "math-first-substitution-1215",
+    date: "2026-12-15",
+    title: "第一换元法的识别与系数",
+    priority: "高",
+    source: "第六章 6.2 · 12 月 15 日主线",
+    question: String.raw`什么时候考虑第一换元？缺少内层导数系数时怎么办？`,
+    knowledge: String.raw`看到内层函数 \(\varphi(x)\) 与 \(\varphi'(x)\) 同时出现就令 \(u=\varphi(x)\)，并写 \(du=\varphi'(x)\,dx\)。若题目少一个常数倍，就在里面补常数、外面乘倒数；最后由 \(u\) 换回 \(x\)，写 \(+C\) 并求导检查。`,
+    check: String.raw`闭卷完成 \(\int2xe^{x^2}dx=e^{x^2}+C\) 与 \(\int x\cos(x^2)dx=\tfrac12\sin(x^2)+C\)，写出补系数和求导检查两步。`
+  },
+  {
+    id: "math-daily-2026-12-15",
+    date: "2026-12-15",
+    title: "12 月 15 日问答汇总：Taylor 展开与第一换元",
+    priority: "高",
+    source: "2026-12-15 · 当日学习问答",
+    question: "今天哪些过程不能跳步？",
+    knowledge: String.raw`非零点 Taylor 必须先换元成 \((x-x_0)\) 的幂；\(\cos^3x+\sin^3x\) 可走立方和乘法路线，并明确展开阶数；不定积分必须写 \(+C\)；第一换元要同时换 \(dx\) 并处理系数。`,
+    check: String.raw`不看讲义完成三件事：推导 \(\ln x\) 在 \(2\) 处的展开；按次数逐项合并 \(\cos^3x+\sin^3x\) 到 \(o(x^5)\)；做一道第一换元并求导检查。`
+  },
+  {
+    id: "math-homework-scope-1215",
+    date: "2026-12-15",
+    title: "11 月 19 日、23 日数分作业范围",
+    priority: "高",
+    source: "2026-12-15 · 作业范围追问",
+    question: "为什么之前只列了 5.2 的部分题目？其余未完成作业怎样找齐？",
+    knowledge: "11 月 19 日、23 日的数分作业除了 5.1 还有多项内容，不能只凭 5.2 第 8、9、12、13、14 题推断全部范围；检查作业应按日期对照原通知和教材题号，并保留完整清单与答案。",
+    check: "打开已生成的完整作业汇总，按“11 月 19 日、11 月 23 日、5.1、5.2”四项逐一核对；每完成一项才在自己的作业清单中打勾。"
+  },
+  {
+    id: "study-style-daily-2026-12-15",
+    date: "2026-12-15",
+    title: "12 月 15 日学习偏好：零基础全解式",
+    priority: "高",
+    source: "2026-12-15 · 用户个性化要求",
+    question: "讲义与 PDF 解读应该写到什么详细程度？",
+    knowledge: "用户是纯新手，不能只给高度概括或最终结论；必须先解释符号和概念，再把每一步为什么这样做、怎样计算、怎样检查完整写出，并配有从易到难的例子。",
+    check: "任选一题，不看答案逐步说出“已知什么—用什么公式—每一项如何来—最后如何检查”；若中间某步说不出来，就回看全解版。"
+  },
+  {
+    id: "system-daily-2026-12-15",
+    date: "2026-12-15",
+    title: "12 月 15 日问答汇总：学习结束触发维护",
+    priority: "中",
+    source: "2026-12-15 · 学习系统问答",
+    question: "以后怎样启动数分、高代 App 的日常维护？",
+    knowledge: "不再定时自动启动；用户在本维护对话说“今天的学习结束”后，立即整理当天问题、更新两个 App 的巩固区、覆盖生成下一天课程并发布验证，不再要求另发“开始工作”。",
+    check: "确认流程：收到“今天的学习结束”→读取当天队列→更新巩固→生成备课后天课程→发布验证→归档队列。"
   }
 ];

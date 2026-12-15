@@ -876,6 +876,180 @@ const dailyContent = {
         </details>
       </div>
     `
+  },
+  "2026-12-16": {
+    title: "分部积分与第二换元",
+    focus: [
+      "先用第一换元复习把积分识别流程走一遍。",
+      "掌握分部积分公式与 \(u,dv\) 的选择信号。",
+      "掌握三角代换、根式代换和倒代换，并会用求导检查。"
+    ],
+    mustKnow: "分部积分：\(\int u\,dv=uv-\int v\,du\)。第二换元：令 \(x=\varphi(t)\)，则 \(\int f(x)\,dx=\int f(\varphi(t))\varphi'(t)\,dt\)。",
+    warning: "分部积分最容易在移项、负号和 \(v\) 的选取上出错；第二换元最后必须换回原变量，并用求导检查。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · M5</p>
+        <h2>两类积分：一类“拆成 \(u,dv\)”，一类“把 \(x\) 换出去”</h2>
+        <p>今天继续从零讲清“为什么可以这样做”，每一行都说明依据。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节公式与结论清单</strong>
+        <ul>
+          <li>分部积分由乘积求导法则反推：\((uv)'=u'v+uv'\)。</li>
+          <li>公式：\(\displaystyle\int u\,dv=uv-\int v\,du\)。</li>
+          <li>第二换元：设 \(x=\varphi(t)\)，则 \(dx=\varphi'(t)dt\)，代回原积分再积。</li>
+          <li>最终答案必须回到原变量 \(x\)，并写 \(+C\)。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>个性化回看 · 用新手可执行的顺序复习</strong>
+        <ol>
+          <li>第一换元是令 \(u\) 为内层函数，把 \(\varphi'(x)dx\) 一起改写成 \(du\)。</li>
+          <li>今天的分部积分则是把被积式拆成 \(u\) 与 \(dv\)，目标是让新积分 \(\int vdu\) 更简单。</li>
+          <li>第二换元方向相反：主动令 \(x=\varphi(t)\)，把根式和三角结构变成更容易积的形式。</li>
+        </ol>
+      </div>
+
+      <h3>1. 分部积分：公式从哪里来</h3>
+      <p>由乘积求导法则</p>
+      <p class="formula-line">\[
+        (uv)'=u'v+uv'
+      \]</p>
+      <p>两边积分并移项，就得到</p>
+      <p class="formula-line key">\[
+        \int u\,dv=uv-\int v\,du.
+      \]</p>
+      <p>做题时要选一个 \(u\) 去求导，选剩下的部分作 \(dv\) 去积分。</p>
+
+      <h3>2. 怎样选 \(u\) 与 \(dv\)</h3>
+      <ul>
+        <li>多项式乘指数或三角函数：通常让多项式作 \(u\)，每次求导降低次数。</li>
+        <li>只有 \(\ln x\)、\(\arctan x\) 等函数：可把 \(dv=dx\)，即把 \(u\) 原样保留。</li>
+        <li>目标不是“第一步好算”，而是让新的 \(\int v\,du\) 比原来的积分更简单。</li>
+      </ul>
+      <div class="lesson-callout">
+        <strong>例 1：\(\int xe^xdx\)</strong>
+        <p>取 \(u=x,\ dv=e^xdx\)，则 \(du=dx,\ v=e^x\)。</p>
+        <p class="formula-line">\[
+          \int xe^xdx=xe^x-\int e^xdx=(x-1)e^x+C.
+        \]</p>
+        <p>对 \((x-1)e^x\) 求导得到 \(xe^x\)，检查通过。</p>
+      </div>
+      <div class="lesson-callout">
+        <strong>例 2：\(\int\ln x\,dx\)</strong>
+        <p>取 \(u=\ln x,\ dv=dx\)，则 \(du=dx/x,\ v=x\)。</p>
+        <p class="formula-line">\[
+          \int\ln x\,dx=x\ln x-\int x\cdot\frac1x dx=x\ln x-x+C.
+        \]</p>
+      </div>
+
+      <h3>3. 第二换元：主动设 \(x=\varphi(t)\)</h3>
+      <p>看到平方和、平方差或根式时，可以主动换变量：</p>
+      <p class="formula-line key">\[
+        x=\varphi(t),\qquad dx=\varphi'(t)dt,
+        \qquad
+        \int f(x)dx=\int f(\varphi(t))\varphi'(t)dt.
+      \]</p>
+      <ul>
+        <li>\(a^2-x^2\)：常用 \(x=a\sin t\)，利用 \(1-\sin^2t=\cos^2t\)。</li>
+        <li>\(a^2+x^2\)：常用 \(x=a\tan t\)，利用 \(1+\tan^2t=\sec^2t\)。</li>
+        <li>\(x^2-a^2\)：常用 \(x=a\sec t\)，利用 \(\sec^2t-1=\tan^2t\)。</li>
+        <li>复杂分式或根式：根据题目尝试倒代换 \(x=1/t\) 或简单根式代换。</li>
+      </ul>
+
+      <h3>4. 一个完整第二换元例子</h3>
+      <p>计算 \(\int\sqrt{1-x^2}dx\)。令 \(x=\sin t,\ dx=\cos t\,dt\)：</p>
+      <p class="formula-line">\[
+        \int\sqrt{1-x^2}dx
+        =\int\cos^2t\,dt
+        =\frac12(t+\sin t\cos t)+C.
+      \]</p>
+      <p>因为 \(t=\arcsin x\)，且 \(\cos t=\sqrt{1-x^2}\)，所以</p>
+      <p class="formula-line">\[
+        \int\sqrt{1-x^2}dx
+        =\frac12\left(\arcsin x+x\sqrt{1-x^2}\right)+C.
+      \]</p>
+
+      <h3>5. 选择方法的流程</h3>
+      <ol>
+        <li>先看能否用基本积分表或第一换元。</li>
+        <li>若是两个不同类型函数的乘积，优先考虑分部积分。</li>
+        <li>若出现平方差、平方和、根式，优先考虑三角或根式代换。</li>
+        <li>算完后对结果求导，检查是否回到原被积函数。</li>
+      </ol>
+
+      <h3>6. 今日作业</h3>
+      <p><strong>6.2 第 2、4、5 题的代表小题。</strong></p>
+      <p>每题写明：①方法选择依据；②换元关系或 \(u,dv\) 的选取；③所有中间步骤；④求导检查。</p>
+
+      <h3>7. 易错点</h3>
+      <ul class="error-list">
+        <li>分部积分中把 \(u\) 与 \(dv\) 的位置代反。</li>
+        <li>忘记负号，或在循环积分后移项时算错系数。</li>
+        <li>第二换元忘记把 \(dx\) 换成 \(\varphi'(t)dt\)。</li>
+        <li>最终结果仍保留 \(t\)，没有换回 \(x\)。</li>
+        <li>三角代换漏写常数或忽略变量的取值区间。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与常用结论</strong>
+        <ul>
+          <li>分部积分的核心是“降复杂度”，不是机械套某一种顺序。</li>
+          <li>第二换元得到的三角积分，最后要利用原换元关系换回 \(x\)。</li>
+          <li>结果求导检查一遍，能发现绝大多数符号、系数和漏项错误。</li>
+        </ul>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>6.2 第 2、4、5 题代表小题。</strong>先独立写方法和中间步骤，再对照答案检查。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · M5</p>
+        <h2>睡前用两条主线分辨积分方法</h2>
+      </div>
+      <p>分部积分来自乘积求导法则：</p>
+      <p class="formula-line">\[
+        \int u\,dv=uv-\int v\,du.
+      \]</p>
+      <p>第二换元来自链式法则的主动使用：</p>
+      <p class="formula-line">\[
+        x=\varphi(t),\qquad dx=\varphi'(t)dt.
+      \]</p>
+
+      <h3>今天必须分清</h3>
+      <ul>
+        <li>第一换元：看见内层函数和内层导数，把一部分改写成 \(du\)。</li>
+        <li>分部积分：拆成 \(u\) 与 \(dv\)，让新积分更简单。</li>
+        <li>第二换元：主动把 \(x\) 设为用于消去根式或平方结构的函数。</li>
+      </ul>
+
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>计算 \(\int xe^xdx\)。</li>
+        <li>计算 \(\int\ln x\,dx\)。</li>
+        <li>遇到 \(\sqrt{a^2-x^2}\) 时，常用哪种代换？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① \((x-1)e^x+C\)；② \(x\ln x-x+C\)；③ 令 \(x=a\sin t\)；本题若 \(a=1\)，令 \(x=\sin t\)。</p>
+      </details>
+
+      <div class="lesson-callout">
+        <strong>个性化抽测 · 新手逐行检查</strong>
+        <ol>
+          <li>分部积分公式对应的是哪条求导法则？</li>
+          <li>三角代换后为什么最终必须换回 \(x\)？</li>
+          <li>积分完成后用什么操作检查？</li>
+        </ol>
+        <details class="answer-details">
+          <summary>做完再展开</summary>
+          <p>① 乘积求导法则；② 原题变量是 \(x\)，答案也必须表示成 \(x\) 的函数；③ 对结果求导，检查是否还原被积函数。</p>
+        </details>
+      </div>
+    `
   }
 };
 

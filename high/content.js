@@ -762,6 +762,184 @@ const dailyContent = {
         </details>
       </div>
     `
+  },
+  "2026-12-16": {
+    title: "子空间的交与和",
+    focus: [
+      "理解 \(W_1\cap W_2\) 与 \(W_1+W_2\) 各由哪些向量组成。",
+      "掌握并会用维数公式计算交与和的维数。",
+      "会用方程法和生成向量法处理具体子空间。"
+    ],
+    mustKnow: "维数公式：\(\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)\)。子空间的交与和仍然是子空间。",
+    warning: "\(W_1+W_2\) 不是并集，而是所有 \(w_1+w_2\) 的集合；交集维数要在公式中减去，不能相加。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · HS5</p>
+        <h2>两个子空间放在一起：取公共部分，还是把它们加起来？</h2>
+        <p>今天从“交、和”的基本定义出发，把每个符号和每一步理由讲清楚。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节概念与定理清单</strong>
+        <ul>
+          <li>交集 \(W_1\cap W_2\)：同时属于 \(W_1\) 和 \(W_2\) 的向量。</li>
+          <li>和 \(W_1+W_2=\{w_1+w_2\mid w_1\in W_1,w_2\in W_2\}\)。</li>
+          <li>子空间的交与和仍然是子空间。</li>
+          <li>有限维时：\(\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)\)。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>个性化回看 · 用新手可执行的顺序复习</strong>
+        <ol>
+          <li>先记住子空间的实用判定：非空、加法封闭、数乘封闭。</li>
+          <li>把“子空间”看成集合，再加入新条件：同时满足两边的条件就是交，从一个空间取向量加上另一个空间取向量就是和。</li>
+          <li>线性空间不是只有向量，还要带运算和八条律；别把普通的向量相加与子空间和混淆。</li>
+        </ol>
+      </div>
+
+      <h3>1. 雪球复习：上一节子空间判定</h3>
+      <ol>
+        <li>候补集合是子空间，需要检查哪三件事？</li>
+        <li>为什么不含零向量的子集不可能是子空间？</li>
+        <li>证明一个集合不是子空间时，最少可以只举一个反例吗？</li>
+      </ol>
+      <p>今天要研究的是：如果 \(W_1,W_2\) 已经分别是 \(V\) 的子空间，它们的公共部分和相加形成的集合会怎样。</p>
+
+      <h3>2. 交集 \(W_1\cap W_2\)</h3>
+      <p>用集合符号写成</p>
+      <p class="formula-line key">\[
+        W_1\cap W_2
+        =\{v\in V\mid v\in W_1\text{ 且 }v\in W_2\}.
+      \]</p>
+      <p>求交集就是把两边的条件同时写出来，再解方程组。例如在 \(\mathbb R^3\) 中：</p>
+      <ul>
+        <li>\(W_1=\{(x,y,z)\mid z=0\}\)；</li>
+        <li>\(W_2=\{(x,y,z)\mid x=0\}\)。</li>
+      </ul>
+      <p>同时满足 \(z=0\) 和 \(x=0\)，得到 \(y\)-轴，所以交集是一维直线。</p>
+
+      <h3>3. 和 \(W_1+W_2\)</h3>
+      <p>和不是并集，而是“从一边取一个，从另一边取一个，再把它们加起来”：</p>
+      <p class="formula-line key">\[
+        W_1+W_2
+        =\{w_1+w_2\mid w_1\in W_1,\;w_2\in W_2\}.
+      \]</p>
+      <p>集合里只取一次加法，但 \(w_1,w_2\) 可以分别遍历各自空间中的向量。</p>
+      <p>例如在 \(\mathbb R^2\) 中，令</p>
+      <p class="formula-line">\[
+        W_1=\operatorname{span}\{(1,0)\},\qquad
+        W_2=\operatorname{span}\{(0,1)\}.
+      \]</p>
+      <p>那么 \(W_1+W_2\) 包含所有 \((x,y)\)，所以 \(W_1+W_2=\mathbb R^2\)。</p>
+
+      <h3>4. 维数公式</h3>
+      <p>如果两个子空间在交集中共享了一部分维数，直接相加 \(\dim W_1+\dim W_2\) 时会把共享部分算两次，所以要减去交的维数：</p>
+      <p class="formula-line key">\[
+        \dim(W_1+W_2)
+        =\dim W_1+\dim W_2-\dim(W_1\cap W_2).
+      \]</p>
+      <p>代入前面的例子：</p>
+      <p class="formula-line">\[
+        \dim(W_1)=1,\quad \dim(W_2)=1,\quad
+        \dim(W_1\cap W_2)=0,
+      \]</p>
+      <p>所以 \(\dim(W_1+W_2)=1+1-0=2\)，和确实是 \(\mathbb R^2\)。</p>
+
+      <h3>5. 另一个三维例子</h3>
+      <p>在 \(\mathbb R^3\) 中，取坐标平面 \(z=0\) 与 \(x=0\)：</p>
+      <ul>
+        <li>两个平面都是过原点的二维子空间；</li>
+        <li>交线是 \(y\)-轴，维数为 \(1\)；</li>
+        <li>维数公式给出 \(\dim(W_1+W_2)=2+2-1=3\)。</li>
+      </ul>
+      <p>因此它们的和是整个 \(\mathbb R^3\)。</p>
+
+      <h3>6. 计算交与和的操作步骤</h3>
+      <ol>
+        <li><strong>求交：</strong>把两组约束方程同时列出，解出共同向量，再找一组基和维数。</li>
+        <li><strong>求和：</strong>把两边的生成向量放在一起，所有线性组合构成和，再用行变换求秩。</li>
+        <li><strong>检查维数：</strong>把 \(\dim W_1,\dim W_2,\dim(W_1\cap W_2)\) 代入维数公式核对。</li>
+      </ol>
+
+      <h3>7. 今日作业</h3>
+      <p><strong>第六章 §6 交集、和与维数计算题。</strong></p>
+      <p>每题至少写：①子空间成员形式；②交集方程或和的生成向量组；③秩或维数；④维数公式检查。</p>
+
+      <h3>8. 易错点</h3>
+      <ul class="error-list">
+        <li>把 \(W_1+W_2\) 当成集合的并集 \(W_1\cup W_2\)。</li>
+        <li>维数公式把交集的维数加了两遍，忘记减。</li>
+        <li>求交时漏掉其中一个子空间的约束条件。</li>
+        <li>求和时只把两组基摆在一起，没有做线性相关检查就误把个数当维数。</li>
+        <li>没有先确认两个对象本身都是子空间。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与常用结论</strong>
+        <ul>
+          <li>子空间的交一定是子空间；和一定是子空间。</li>
+          <li>\(W_1\cap W_2\subseteq W_1,W_2\subseteq W_1+W_2\)。</li>
+          <li>\(W_1+W_2\) 的维数等于两组生成向量合并后的秩。</li>
+        </ul>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>完成第六章 §6 中交集、和与维数计算的代表题。</strong>每道题都保留“条件—生成组—秩—维数公式”的完整过程。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · HS5</p>
+        <h2>交与和：公共部分取交，所有相加构成和</h2>
+      </div>
+      <p>交集</p>
+      <p class="formula-line">\[
+        W_1\cap W_2
+        =\{v\in V\mid v\in W_1\text{ 且 }v\in W_2\}.
+      \]</p>
+      <p>和</p>
+      <p class="formula-line">\[
+        W_1+W_2
+        =\{w_1+w_2\mid w_1\in W_1,w_2\in W_2\}.
+      \]</p>
+      <p>维数公式</p>
+      <p class="formula-line">\[
+        \dim(W_1+W_2)
+        =\dim W_1+\dim W_2-\dim(W_1\cap W_2).
+      \]</p>
+
+      <h3>今天必须分清</h3>
+      <ul>
+        <li>交集看“同时属于两边”。</li>
+        <li>和看“一边取一个，再相加”。</li>
+        <li>和不是并集。</li>
+        <li>维数相加后，要减掉共享的交集维数。</li>
+      </ul>
+
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>\(\dim W_1=2,\dim W_2=3,\dim(W_1\cap W_2)=1\)，求 \(\dim(W_1+W_2)\)。</li>
+        <li>求交时应该怎样处理两边的条件？</li>
+        <li>为什么维数公式要减去交的维数？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① \(2+3-1=4\)；② 同时列出并同时满足两组约束方程；③ 交集中的向量在两个子空间的维数里被计算了两次，只能保留一次。</p>
+      </details>
+
+      <div class="lesson-callout">
+        <strong>个性化抽测 · 新手逐行检查</strong>
+        <ol>
+          <li>子空间判定的三件事是什么？</li>
+          <li>为什么 \(W_1+W_2\) 不等于 \(W_1\cup W_2\)？</li>
+          <li>求和维数时，合并的两组生成向量还要做什么？</li>
+        </ol>
+        <details class="answer-details">
+          <summary>做完再展开</summary>
+          <p>① 非空、加法封闭、数乘封闭；② 并集只收原来的向量，和还收跨空间的 \(w_1+w_2\)；③ 合并后做线性相关或秩的判断，不能直接把生成向量个数相加。</p>
+        </details>
+      </div>
+    `
   }
 };
 
