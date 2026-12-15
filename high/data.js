@@ -112,39 +112,26 @@ const studyPlan = [
     id: "HS6",
     chapter: "hs6",
     chapterName: "第 6 章 · 线性空间",
-    title: "子空间的直和",
-    load: "中",
-    minutes: 50,
-    goal: "理解直和与“分解唯一”的关系，掌握三条等价判定。",
-    homework: "第六章 §7 直和判定题。",
+    title: "子空间直和、同构与第六章复习",
+    load: "高",
+    minutes: 105,
+    goal: "合并完成原 12 月 17、18 日任务：掌握直和、线性空间同构，并完成第六章知识串联。",
+    homework: "第六章 §7 直和判定、§8 同构判断与第六章章末复习。",
     tasks: [
-      { id: "review", type: "复习", minutes: 6, label: "抽查维数公式。" },
-      { id: "definition", type: "新学", minutes: 14, label: "直和定义：每个向量分解唯一。" },
-      { id: "criteria", type: "新学", minutes: 14, label: "零向量判定、交为零与维数相加三条等价条件。" },
-      { id: "practice", type: "练习", minutes: 11, label: "判断具体两个子空间是否直和。" },
-      { id: "check", type: "检查", minutes: 5, label: "口述直和三条判定。" }
+      { id: "review-direct", type: "复习", minutes: 6, label: "抽查维数公式。" },
+      { id: "definition-direct", type: "新学", minutes: 14, label: "直和定义：每个向量分解唯一。" },
+      { id: "criteria-direct", type: "新学", minutes: 14, label: "零向量判定、交为零与维数相加三条等价条件。" },
+      { id: "practice-direct", type: "练习", minutes: 11, label: "判断具体两个子空间是否直和。" },
+      { id: "check-direct", type: "检查", minutes: 5, label: "口述直和三条判定。" },
+      { id: "review-iso", type: "复习", minutes: 8, label: "抽查直和三条判定。" },
+      { id: "isomorphism", type: "新学", minutes: 16, label: "同构映射的定义与三条性质。" },
+      { id: "practice-iso", type: "练习", minutes: 12, label: "判断映射是否为同构映射。" },
+      { id: "summary", type: "整理", minutes: 14, label: "构建第六章知识框架并整理最高频结论。" },
+      { id: "check-iso", type: "检查", minutes: 5, label: "说明有限维空间为什么同构于 $P^n$。" }
     ]
   },
   {
     date: "2026-12-18",
-    id: "HS7",
-    chapter: "hs6",
-    chapterName: "第 6 章 · 线性空间",
-    title: "线性空间同构与第六章复习",
-    load: "中",
-    minutes: 55,
-    goal: "理解同构是保持加法和数乘的双射，并完成第六章知识串联。",
-    homework: "第六章章末复习与错题回炉。",
-    tasks: [
-      { id: "review", type: "复习", minutes: 8, label: "抽查直和三条判定。" },
-      { id: "isomorphism", type: "新学", minutes: 16, label: "同构映射的定义与三条性质。" },
-      { id: "practice", type: "练习", minutes: 12, label: "判断映射是否为同构映射。" },
-      { id: "summary", type: "整理", minutes: 14, label: "构建第六章知识框架并整理最高频结论。" },
-      { id: "check", type: "检查", minutes: 5, label: "说明有限维空间为什么同构于 $P^n$。" }
-    ]
-  },
-  {
-    date: "2026-12-19",
     id: "HS8",
     chapter: "hs7",
     chapterName: "第 7 章 · 线性变换",
@@ -162,7 +149,7 @@ const studyPlan = [
     ]
   },
   {
-    date: "2026-12-20",
+    date: "2026-12-19",
     id: "HS9",
     chapter: "hs7",
     chapterName: "第 7 章 · 线性变换",
@@ -180,7 +167,7 @@ const studyPlan = [
     ]
   },
   {
-    date: "2026-12-21",
+    date: "2026-12-20",
     id: "HS10",
     chapter: "hs7",
     chapterName: "第 7 章 · 线性变换",
@@ -198,7 +185,7 @@ const studyPlan = [
     ]
   },
   {
-    date: "2026-12-22",
+    date: "2026-12-21",
     id: "HS11",
     chapter: "hs7",
     chapterName: "第 7 章 · 线性变换",
