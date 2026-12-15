@@ -606,8 +606,8 @@ const dailyContent = {
       "掌握非空、加法封闭、数乘封闭的两步判定。",
       "会用零向量和反例快速排除不是子空间的集合。"
     ],
-    mustKnow: "子空间 \(W\subseteq V\) 必须非空，并且对加法、数乘都封闭：\(\alpha,\beta\\in W\)、\(k\\in P\) 时，\(\alpha+\\beta\\in W\)、\(k\alpha\\in W\)。",
-    warning: "第一步必须检查非空；通常直接检查 \(0\\in W\)。只证明加法封闭或只证明数乘封闭都不够。",
+    mustKnow: String.raw`子空间 \(W\subseteq V\) 必须非空，并且对加法、数乘都封闭：\(\alpha,\beta\in W\)、\(k\in P\) 时，\(\alpha+\beta\in W\)、\(k\alpha\in W\)。`,
+    warning: String.raw`第一步必须检查非空；通常直接检查 \(0\in W\)。只证明加法封闭或只证明数乘封闭都不够。`,
     lecture: String.raw`
       <div class="lesson-lead">
         <p class="eyebrow">TODAY'S LESSON · HS4</p>
@@ -770,8 +770,8 @@ const dailyContent = {
       "掌握并会用维数公式计算交与和的维数。",
       "会用方程法和生成向量法处理具体子空间。"
     ],
-    mustKnow: "维数公式：\(\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)\)。子空间的交与和仍然是子空间。",
-    warning: "\(W_1+W_2\) 不是并集，而是所有 \(w_1+w_2\) 的集合；交集维数要在公式中减去，不能相加。",
+    mustKnow: String.raw`维数公式：\(\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)\)。子空间的交与和仍然是子空间。`,
+    warning: String.raw`\(W_1+W_2\) 不是并集，而是所有 \(w_1+w_2\) 的集合；交集维数要在公式中减去，不能相加。`,
     lecture: String.raw`
       <div class="lesson-lead">
         <p class="eyebrow">TODAY'S LESSON · HS5</p>

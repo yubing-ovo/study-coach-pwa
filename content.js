@@ -711,8 +711,8 @@ const dailyContent = {
       "掌握原函数、基本积分表和线性性质。",
       "会识别“内层函数 × 内层导数”，完成第一换元并求导检查。"
     ],
-    mustKnow: "第一换元法：若 \(F'(u)=f(u)\)，且 \(u=\varphi(x)\)，则 \(\\int f(\\varphi(x))\\varphi'(x)\\,dx=F(\\varphi(x))+C\)。",
-    warning: "换元后必须保留 \(du\) 对应的系数；不定积分最后要写 \(+C\)，并用求导回查。",
+    mustKnow: String.raw`第一换元法：若 \(F'(u)=f(u)\)，且 \(u=\varphi(x)\)，则 \(\int f(\varphi(x))\varphi'(x)\,dx=F(\varphi(x))+C\)。`,
+    warning: String.raw`换元后必须保留 \(du\) 对应的系数；不定积分最后要写 \(+C\)，并用求导回查。`,
     lecture: String.raw`
       <div class="lesson-lead">
         <p class="eyebrow">TODAY'S LESSON · M4</p>
@@ -884,8 +884,8 @@ const dailyContent = {
       "掌握分部积分公式与 \(u,dv\) 的选择信号。",
       "掌握三角代换、根式代换和倒代换，并会用求导检查。"
     ],
-    mustKnow: "分部积分：\(\int u\,dv=uv-\int v\,du\)。第二换元：令 \(x=\varphi(t)\)，则 \(\int f(x)\,dx=\int f(\varphi(t))\varphi'(t)\,dt\)。",
-    warning: "分部积分最容易在移项、负号和 \(v\) 的选取上出错；第二换元最后必须换回原变量，并用求导检查。",
+    mustKnow: String.raw`分部积分：\(\int u\,dv=uv-\int v\,du\)。第二换元：令 \(x=\varphi(t)\)，则 \(\int f(x)\,dx=\int f(\varphi(t))\varphi'(t)\,dt\)。`,
+    warning: String.raw`分部积分最容易在移项、负号和 \(v\) 的选取上出错；第二换元最后必须换回原变量，并用求导检查。`,
     lecture: String.raw`
       <div class="lesson-lead">
         <p class="eyebrow">TODAY'S LESSON · M5</p>
