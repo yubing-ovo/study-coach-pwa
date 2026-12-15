@@ -189,17 +189,35 @@ const studyPlan = [
     id: "HS11",
     chapter: "hs7",
     chapterName: "第 7 章 · 线性变换",
-    title: "不变子空间、Jordan 与最小多项式",
-    load: "高",
-    minutes: 180,
-    goal: "把第七章后半部分串起来，期末优先掌握判定与基础计算，不钻复杂证明。",
-    homework: "第七章 §7—§9 基础题与两天综合复习。",
+    title: "不变子空间与 Jordan 标准形基础",
+    load: "中",
+    minutes: 90,
+    goal: "先掌握不变子空间与矩阵分块的联系，再认识 Jordan 块和 Jordan 标准形的基本结构。",
+    homework: "第七章 §7—§8 基础判断与结论整理。",
     tasks: [
-      { id: "review", type: "复习", minutes: 10, label: "抽查对角化、值域和核。" },
-      { id: "invariant", type: "新学", minutes: 35, label: "不变子空间定义及其与矩阵分块的关系。" },
-      { id: "canonical", type: "新学", minutes: 45, label: "Jordan 块、Jordan 标准形和最小多项式基础结论。" },
-      { id: "summary", type: "整理", minutes: 70, label: "整理第七章题型模板与高频易错点。" },
-      { id: "check", type: "检查", minutes: 20, label: "用两分钟复述七章主线。" }
+      { id: "review", type: "复习", minutes: 8, label: "抽查对角化、值域和核。" },
+      { id: "invariant", type: "新学", minutes: 25, label: "不变子空间定义及其与矩阵分块的关系。" },
+      { id: "canonical", type: "新学", minutes: 25, label: "Jordan 块、Jordan 标准形的基础结构与识别。" },
+      { id: "practice", type: "练习", minutes: 25, label: "完成不变子空间与 Jordan 块结构的基础判断。" },
+      { id: "check", type: "检查", minutes: 7, label: "口述不变子空间和 Jordan 块各自的核心结论。" }
+    ]
+  },
+  {
+    date: "2026-12-22",
+    id: "HS12",
+    chapter: "hs7",
+    chapterName: "第 7 章 · 线性变换",
+    title: "最小多项式与第七章综合复习",
+    load: "中",
+    minutes: 90,
+    goal: "掌握最小多项式的基础结论，并用较小的一天负荷完成第七章综合复习。",
+    homework: "第七章 §9 基础题与第七章综合复习。",
+    tasks: [
+      { id: "review", type: "复习", minutes: 10, label: "回看不变子空间与 Jordan 标准形。" },
+      { id: "minimal", type: "新学", minutes: 25, label: "零化多项式、最小多项式的定义与基础结论。" },
+      { id: "practice", type: "练习", minutes: 25, label: "完成一个小型矩阵的最小多项式与对角化综合判断。" },
+      { id: "summary", type: "整理", minutes: 20, label: "整理第七章题型模板与高频易错点。" },
+      { id: "check", type: "检查", minutes: 10, label: "闭卷复述第七章主线并完成混合自测。" }
     ]
   }
 ];
