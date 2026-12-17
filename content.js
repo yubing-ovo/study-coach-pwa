@@ -1050,7 +1050,362 @@ const dailyContent = {
         </details>
       </div>
     `
+  },
+  "2026-12-17": {
+    title: "6.2 收口与 6.3 入门",
+    focus: [
+      "用方法选择流程收口 6.2 的混合积分题。",
+      "掌握假分式化简、真分式拆分和待定系数。",
+      "能对最简单的有理分式完成积分并及时求导检查。"
+    ],
+    mustKnow: "有理函数积分先化为真分式，再把分母因式分解成一次因式与不可约二次因式，按结构拆成 \(\dfrac{A}{(x-a)^k}\) 或 \(\dfrac{Ax+B}{(x^2+px+q)^k}\)。",
+    warning: "分子次数大于或等于分母次数时先做多项式除法；拆分后必须通分，检查分子是否还原。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · M6</p>
+        <h2>把“会选方法”推进到“会拆分有理分式”</h2>
+        <p>今天先收口 6.2，再从多项式除法开始，一步一步进入 6.3 的有理函数积分。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节公式与方法清单</strong>
+        <ul>
+          <li>假分式先做多项式除法：\(\dfrac{P(x)}{Q(x)}\) 化为多项式加真分式。</li>
+          <li>真分式把分母因式分解，设出部分分式。</li>
+          <li>系数由“通分后比较分子”或代入特殊值求出。</li>
+          <li>最后分别积分，常用 \(\int\frac{dx}{x-a}=\ln|x-a|+C\) 和配方后的 \(\arctan\)。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>个性化回看 · 把昨天不会的符号补上</strong>
+        <ul>
+          <li>\(\int e^xdx\) 表示“求 \(e^x\) 关于 \(x\) 的原函数”，结果就是 \(e^x+C\)。</li>
+          <li>\(dx\) 既标明积分变量，也与换元法中的微分写法相连。</li>
+          <li>分部积分 \(\int u\,dv=uv-\int v\,du\) 由乘积求导法则移项得到，不是新造公式。</li>
+        </ul>
+      </div>
+
+      <h3>1. 雪球复习：积分方法怎样选</h3>
+      <ol>
+        <li>能不能直接用基本积分表？</li>
+        <li>能不能拆和差、提常数？</li>
+        <li>是否同时出现内层函数和内层导数？若是，用第一换元。</li>
+        <li>是否为不同类型函数的乘积？若是，考虑分部积分。</li>
+        <li>是否出现平方差、平方和或根式？考虑三角代换、根式代换。</li>
+        <li>算完后能否通过求导回到被积函数？</li>
+      </ol>
+
+      <h3>2. 什么是有理函数积分</h3>
+      <p>两个多项式相除的形式</p>
+      <p class="formula-line">\[
+        R(x)=\frac{P(x)}{Q(x)}
+      \]</p>
+      <p>叫作有理函数。若分子次数小于分母次数，称为真分式；若分子次数大于或等于分母次数，称为假分式。</p>
+
+      <h3>3. 第一步：假分式先化简</h3>
+      <p>做多项式长除法：</p>
+      <p class="formula-line">\[
+        \frac{P(x)}{Q(x)}
+        =\text{多项式}+\frac{R(x)}{Q(x)},
+        \qquad \deg R<\deg Q.
+      \]</p>
+      <div class="lesson-callout">
+        <strong>例子 1：\(\dfrac{x^2+1}{x-1}\)</strong>
+        <p>长除法得 \(x+1\) 余 \(2\)，所以</p>
+        <p class="formula-line">\[
+          \int\frac{x^2+1}{x-1}dx
+          =\int\left(x+1+\frac2{x-1}\right)dx
+          =\frac{x^2}{2}+x+2\ln|x-1|+C.
+        \]</p>
+      </div>
+
+      <h3>4. 第二步：把分母因式分解</h3>
+      <p>在实数范围把 \(Q(x)\) 分解为一次因式和不能再分解的二次因式。常见拆分规则：</p>
+      <ul>
+        <li>不同的线性因式 \((x-a)(x-b)\)：设 \(\dfrac{A}{x-a}+\dfrac{B}{x-b}\)。</li>
+        <li>重复线性因式 \((x-a)^k\)：设 \(\dfrac{A_1}{x-a}+\cdots+\dfrac{A_k}{(x-a)^k}\)。</li>
+        <li>不可约二次因式 \(x^2+px+q\)：设 \(\dfrac{Ax+B}{x^2+px+q}\)。</li>
+      </ul>
+
+      <h3>5. 第三步：用待定系数求分子</h3>
+      <div class="lesson-callout">
+        <strong>例子 2：\(\dfrac{x+3}{(x+1)(x+2)}\)</strong>
+        <p>先设</p>
+        <p class="formula-line">\[
+          \frac{x+3}{(x+1)(x+2)}
+          =\frac A{x+1}+\frac B{x+2}.
+        \]</p>
+        <p>去分母：\(x+3=A(x+2)+B(x+1)\)。</p>
+        <p>令 \(x=-1\)，得 \(A=2\)；令 \(x=-2\)，得 \(B=-1\)。</p>
+        <p>所以</p>
+        <p class="formula-line">\[
+          \int\frac{x+3}{(x+1)(x+2)}dx
+          =2\ln|x+1|-\ln|x+2|+C.
+        \]</p>
+      </div>
+
+      <h3>6. 有理函数积分四步</h3>
+      <ol>
+        <li>比较分子、分母次数：假分式先做多项式除法。</li>
+        <li>把分母因式分解成线性与不可约二次因式。</li>
+        <li>设出正确部分分式，用待定系数求分子。</li>
+        <li>逐项积分，结果求导检查，并写 \(+C\)。</li>
+      </ol>
+
+      <h3>7. 今日作业</h3>
+      <p><strong>先重做 6.2 中方法选择错误的题，再完成 6.3 第 1 题中的基础小题。</strong></p>
+      <p>有理函数题必须保留长除法、因式分解、部分分式设法和求系数四部分。</p>
+
+      <h3>8. 易错点</h3>
+      <ul class="error-list">
+        <li>分子次数不小于分母次数却直接拆部分分式。</li>
+        <li>不同线性因式用同一个分子常数，二次因式却仍只有一个常数。</li>
+        <li>去分母后代入特殊值，却漏乘某一项。</li>
+        <li>把 \(\int\frac{dx}{x-a}\) 写成 \(\ln(x-a)\) 而漏绝对值。</li>
+        <li>拆完不通过通分检查。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与常用结论</strong>
+        <ul>
+          <li>\(\ln|x-a|\) 的绝对值保证定义区间不被随意缩小。</li>
+          <li>不可约二次因式分母配方后常用 \(\arctan\) 积分。</li>
+          <li>待定系数只是工具，最终检查仍是通分和求导。</li>
+        </ul>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>6.2 剩余必做题；6.3 第 1 题基础小题。</strong>先独立写四步，再和答案核对。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · M6</p>
+        <h2>有理函数积分：先除、再拆、再积分</h2>
+      </div>
+      <ol>
+        <li>分子次数大于或等于分母时，先做多项式除法。</li>
+        <li>把分母分解成线性因式和不可约二次因式。</li>
+        <li>按一次、重复一次、二次结构设部分分式。</li>
+        <li>求待定系数，逐项积分，通分或求导检查。</li>
+      </ol>
+      <p class="formula-line">\[
+        \int\frac{dx}{x-a}=\ln|x-a|+C.
+      \]</p>
+
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>为什么 \(\dfrac{x^2+1}{x-1}\) 要先做除法？</li>
+        <li>分解 \(\dfrac{x+3}{(x+1)(x+2)}\) 的两个系数。</li>
+        <li>有不可约二次因式时，分子为什么应设 \(Ax+B\)？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① 分子次数不小于分母，必须先化成真分式；② \(A=2,B=-1\)；③ 二次因式本身不可再拆成两个实一次因式，需要一次多项式覆盖两个自由度。</p>
+      </details>
+
+      <div class="lesson-callout">
+        <strong>个性化抽测 · 补回今天的符号</strong>
+        <ol>
+          <li>\(\int e^xdx\) 怎样读、结果是什么？</li>
+          <li>分部积分公式由哪条求导法则移项得到？</li>
+          <li>所有积分算完后用什么操作检查？</li>
+        </ol>
+        <details class="answer-details">
+          <summary>做完再展开</summary>
+          <p>① 求 \(e^x\) 关于 \(x\) 的原函数，结果是 \(e^x+C\)；② 乘积求导法则 \((uv)'=u'v+uv'\)；③ 对结果求导，检查是否还原被积函数。</p>
+        </details>
+      </div>
+    `
   }
+};
+
+dailyContent["2026-12-17"] = {
+  title: "6.2 收口与 6.3 入门",
+  focus: [
+    "用方法流程图收口 6.2 的换元与分部积分。",
+    "掌握有理函数、真分式、假分式及部分分式拆分。",
+    "完成假分式先除、真分式再拆、逐项积分的基本流程。"
+  ],
+  mustKnow: "有理函数是 P(x)/Q(x)。假分式先做多项式除法化成多项式加真分式；真分式按分母的线性因子、重因子和不可约二次因子拆成部分分式。",
+  warning: "不能看到分式就盲目换元；先判断真分式还是假分式，再把分母因式分解完全，最后按对应模板设部分分式。",
+  lecture: String.raw`
+    <div class="lesson-lead">
+      <p class="eyebrow">TODAY'S LESSON · M6</p>
+      <h2>有理函数积分：先分类，再拆分，最后逐项积</h2>
+      <p>今天先收口 6.2 的方法选择，再进入 6.3 有理函数的系统化拆分。</p>
+    </div>
+
+    <div class="lesson-callout">
+      <strong>本周雪球复习</strong>
+      <ul>
+        <li>第一换元：找内层函数和内层导数，统一换掉 \(dx\)。</li>
+        <li>分部积分：选 \(u,dv\)，使新的 \(\int v\,du\) 更简单。</li>
+        <li>第二换元：遇到二次根式可考虑三角代换，最后换回 \(x\)。</li>
+      </ul>
+    </div>
+
+    <div class="lesson-callout">
+      <strong>本节定理与公式清单</strong>
+      <ul>
+        <li>有理函数：\(\displaystyle R(x)=\frac{P(x)}{Q(x)}\)。</li>
+        <li>假分式先除：化成“多项式 + 真分式”。</li>
+        <li>真分式按分母因式拆成部分分式。</li>
+        <li>\(\displaystyle \int\frac{dx}{x-a}=\ln|x-a|+C\)。</li>
+        <li>\(\displaystyle \int\frac{Ax+B}{x^2+px+q}\,dx\) 可拆成对数项与反正切项。</li>
+      </ul>
+    </div>
+
+    <h3>1. 先判断：真分式还是假分式</h3>
+    <p>比较分子、分母的次数：</p>
+    <ul>
+      <li>分子次数小于分母次数：真分式；</li>
+      <li>分子次数大于或等于分母次数：假分式。</li>
+    </ul>
+    <p>假分式先用多项式除法化成多项式加真分式。例如</p>
+    <p>\[
+      \frac{x^3}{x+1}
+      =x^2-x+1-\frac1{x+1}.
+    \]</p>
+    <p>多项式部分直接积分，后面的 \(\frac1{x+1}\) 才是真分式。</p>
+
+    <h3>2. 把分母因式分解完全</h3>
+    <p>在实数范围内，分母最终分解成三类因子的乘积：</p>
+    <ol>
+      <li>一次因子 \((x-a)\)；</li>
+      <li>重复因子 \((x-a)^k\)；</li>
+      <li>不可约二次因子 \((x^2+px+q)\)，即 \(p^2-4q\lt0\)。</li>
+    </ol>
+    <p>例如 \(x^3-1=(x-1)(x^2+x+1)\)，其中 \(x^2+x+1\) 在实数范围内不能再分解。</p>
+
+    <h3>3. 部分分式的模板</h3>
+    <ul>
+      <li>一次因子 \(x-a\)：写成 \(\dfrac{A}{x-a}\)；</li>
+      <li>重复因子 \((x-a)^k\)：写成
+        \(\dfrac{A_1}{x-a}+\cdots+\dfrac{A_k}{(x-a)^k}\)；</li>
+      <li>不可约二次因子 \(x^2+px+q\)：写成
+        \(\dfrac{Ax+B}{x^2+px+q}\)。</li>
+    </ul>
+    <p>然后把各分式通分，比较分子恒等式中的系数，或代入特殊值求出常数。</p>
+
+    <div class="lesson-callout">
+      <strong>例：部分分式拆分</strong>
+      <p>\[
+        \frac1{(1+2x)(1+x^2)}
+        =\frac{A}{1+2x}+\frac{Bx+C}{1+x^2}.
+      \]</p>
+      <p>通分比较分子：</p>
+      <p>\[
+        1=A(1+x^2)+(Bx+C)(1+2x).
+      \]</p>
+      <p>比较常数、一次、二次项得</p>
+      <p>\[
+        A=\frac45,\qquad B=-\frac25,\qquad C=\frac15.
+      \]</p>
+      <p>因此原积分可拆成三类基本项，分别得到对数、对数和反正切。</p>
+    </div>
+
+    <h3>4. 拆完以后怎样逐项积分</h3>
+    <p>最简单的两块是：</p>
+    <p>\[
+      \int\frac{A}{x-a}\,dx=A\ln|x-a|+C;
+    \]</p>
+    <p>\[
+      \int\frac{A}{(x-a)^k}\,dx
+      =\frac{A}{1-k}\frac1{(x-a)^{k-1}}+C
+      \qquad(k\ne1).
+    \]</p>
+    <p>对于二次因子：</p>
+    <p>\[
+      \int\frac{Ax+B}{x^2+px+q}\,dx,
+    \]</p>
+    <p>先看分子能否凑成分母导数 \(2x+p\)，剩下常数项后，配方成平方和，再用 \(\arctan\) 公式。</p>
+
+    <h3>5. 有理函数积分的四步流程</h3>
+    <ol>
+      <li>假分式先做多项式除法；</li>
+      <li>分母分解成一次因子、重因子、不可约二次因子；</li>
+      <li>按模板写部分分式，通分比较系数；</li>
+      <li>逐项积分，最后求导检查并写 \(+C\)。</li>
+    </ol>
+
+    <h3>6. 今天也要收口 6.2</h3>
+    <p>遇到积分先看结构：</p>
+    <ul>
+      <li>有内层函数 × 内层导数：优先第一换元；</li>
+      <li>幂函数乘指数、三角、对数、反三角：考虑分部积分；</li>
+      <li>有二次根式或平方和、平方差：考虑第二换元；</li>
+      <li>是有理分式：走今天的部分分式流程。</li>
+    </ul>
+
+    <div class="lesson-callout">
+      <strong>易错点</strong>
+      <ul>
+        <li>假分式不先除，直接开始拆。</li>
+        <li>分母没有分解完全。</li>
+        <li>二次因子写成两个常数分子，模板不对。</li>
+        <li>通分后漏乘某一项，导致系数求错。</li>
+        <li>最后忘记 \(+C\) 或不求导检查。</li>
+      </ul>
+    </div>
+
+    <div class="lesson-callout supplement">
+      <strong>课件补充与常用结论</strong>
+      <ul>
+        <li>有理函数积分是“机械流程”：分类、分解、拆分、逐项积。</li>
+        <li>分子次数不小于分母次数时，第一步一定是除法。</li>
+        <li>同一个真分式的部分分式形式由分母因式类型唯一决定，但系数需要计算。</li>
+      </ul>
+    </div>
+
+    <h3>现在开始：今日作业</h3>
+    <p><strong>先完成 6.2 剩余必做题；再完成 6.3 第 1 题中的基础小题。</strong></p>
+    <p>每题先写“假分式除法 / 分母因式分解 / 部分分式模板”，再求系数并逐项积分。</p>
+  `,
+  review: String.raw`
+    <div class="lesson-lead compact">
+      <p class="eyebrow">SLEEP REVIEW · M6</p>
+      <h2>有理函数先拆开，再积分</h2>
+    </div>
+    <p>今天的主线：有理函数积分有固定流程，关键是先判断真、假分式，再完全分解分母。</p>
+    <p class="formula-line">\[
+      \frac{x^3}{x+1}
+      =x^2-x+1-\frac1{x+1}.
+    \]</p>
+
+    <h3>白话复述</h3>
+    <ol>
+      <li>假分式先用多项式除法，化成多项式加真分式。</li>
+      <li>分母按一次、重一次、不可约二次因子拆分。</li>
+      <li>通过通分比较系数求每个部分分式的常数。</li>
+      <li>最后逐项用基本积分或 \(\arctan\) 求积分。</li>
+    </ol>
+
+    <h3>闭卷自测</h3>
+    <ol>
+      <li>\(\displaystyle\frac{x^3}{x+1}\) 应先做什么？</li>
+      <li>\(\displaystyle\frac{P(x)}{(x-1)^2(x^2+1)}\) 的部分分式应怎样设？</li>
+      <li>\(\displaystyle\int\frac{dx}{x-a}\) 等于什么？</li>
+      <li>最后怎样检查积分结果？</li>
+    </ol>
+    <details class="answer-details">
+      <summary>做完再展开</summary>
+      <p>① 先多项式除法；② 设为 \(\dfrac{A}{x-1}+\dfrac{B}{(x-1)^2}+\dfrac{Cx+D}{x^2+1}\)；③ \(\ln|x-a|+C\)；④ 对结果求导，检查是否还原被积函数。</p>
+    </details>
+
+    <div class="lesson-callout">
+      <strong>个性化抽测</strong>
+      <ol>
+        <li>分子次数等于分母次数时一定是真分式吗？</li>
+        <li>不可约二次因子的分子应设为常数还是一个一次式？</li>
+        <li>6.2 的三种方法怎样快速区分？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① 不是，次数相等叫假分式；② 设成 \(Ax+B\)；③ 看内层导数用第一换元，乘积用分部，二次根式用第二换元。</p>
+      </details>
+    </div>
+  `
 };
 
 (() => {
