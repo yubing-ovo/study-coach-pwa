@@ -1217,6 +1217,166 @@ const dailyContent = {
         </details>
       </div>
     `
+  },
+  "2026-12-18": {
+    title: "特殊函数积分与第 6 章收口",
+    focus: [
+      "认识三角有理式、万能代换和简单无理式的处理入口。",
+      "把第 6 章积分方法连成一张选择流程图。",
+      "清点并回炉第 6 章作业与错题。"
+    ],
+    mustKnow: "三类高阶方法各有信号：有理函数先拆分，三角有理式可试万能代换，二次根式按结构用三角/根式代换。最终仍要回到基本积分表并用求导检查。",
+    warning: "万能代换能解决一类题，但计算量可能更大；它只是保底方法，不是看到三角函数就必须使用。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · M7</p>
+        <h2>把积分方法放回同一张流程图，完成第六章收口</h2>
+        <p>今天不追求背更多公式，重点是看到结构后能快速选方法，并知道自己为什么选它。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节方法与结论清单</strong>
+        <ul>
+          <li>三角有理式：先看能否用恒等式化简；复杂时可令 \(t=\tan(x/2)\)。</li>
+          <li>万能代换：\(\sin x=\dfrac{2t}{1+t^2}\)，\(\cos x=\dfrac{1-t^2}{1+t^2}\)，\(dx=\dfrac{2dt}{1+t^2}\)。</li>
+          <li>简单无理式：根据根号结构选代数换元、根式换元或三角代换。</li>
+          <li>第 6 章总原则：先简单后复杂，算完求导检查。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>个性化回看 · 用三句话分清方法</strong>
+        <ul>
+          <li>第一换元：“两样都有”——内层函数和内层导数同时出现。</li>
+          <li>分部积分：“两族相撞”——乘积来自不同类型，如幂×指数、幂×三角。</li>
+          <li>第二换元：“根号和、差碍事”——主动把 \(x\) 换成能消去平方结构的函数。</li>
+        </ul>
+      </div>
+
+      <h3>1. 三个相似例子对照</h3>
+      <ol>
+        <li>\(\int 2xe^{x^2}dx\)：内层 \(x^2\) 的导数 \(2x\) 已出现，用第一换元。</li>
+        <li>\(\int xe^xdx\)：幂函数与指数函数相乘，用分部积分。</li>
+        <li>\(\int\sqrt{1-x^2}dx\)：平方差在根号内，用第二换元 \(x=\sin t\)。</li>
+      </ol>
+
+      <h3>2. 三角有理式与万能代换</h3>
+      <p>形如 \(R(\sin x,\cos x)\) 的积分，先尽量用
+        \(1-\cos^2x=\sin^2x\)、半角公式或凑微分化简。若没有简单结构，可用万能代换保底：</p>
+      <p class="formula-line key">\[
+        t=\tan\frac x2,\qquad
+        \sin x=\frac{2t}{1+t^2},\qquad
+        \cos x=\frac{1-t^2}{1+t^2},\qquad
+        dx=\frac{2dt}{1+t^2}.
+      \]</p>
+      <div class="lesson-callout">
+        <strong>简单例子：\(\int\dfrac{dx}{1+\cos x}\)</strong>
+        <p>先不用万能代换。由 \(1+\cos x=2\cos^2(x/2)\)，</p>
+        <p class="formula-line">\[
+          \int\frac{dx}{1+\cos x}
+          =\frac12\int\sec^2\frac x2\,dx
+          =\tan\frac x2+C.
+        \]</p>
+        <p>这说明先用三角恒等式通常更省步骤。</p>
+      </div>
+
+      <h3>3. 简单无理式的处理入口</h3>
+      <ul>
+        <li>含 \(\sqrt{a^2-x^2}\)：常令 \(x=a\sin t\)。</li>
+        <li>含 \(\sqrt{a^2+x^2}\)：常令 \(x=a\tan t\)。</li>
+        <li>含 \(\sqrt{x^2-a^2}\)：常令 \(x=a\sec t\)。</li>
+        <li>含同一个根式 \(\sqrt{ax+b}\)：常整体设为 \(t\)，反解 \(x\)。</li>
+        <li>分母有根式且呈倒数结构：可尝试倒代换 \(x=1/t\)。</li>
+      </ul>
+
+      <h3>4. 常用积分表</h3>
+      <div class="formula-grid">
+        <span>\(\int\dfrac{dx}{x^2+a^2}=\dfrac1a\arctan\dfrac xa+C\)</span>
+        <span>\(\int\dfrac{dx}{x^2-a^2}=\dfrac1{2a}\ln\left|\dfrac{x-a}{x+a}\right|+C\)</span>
+        <span>\(\int\dfrac{dx}{\sqrt{a^2-x^2}}=\arcsin\dfrac xa+C\)</span>
+        <span>\(\int\sqrt{a^2-x^2}\,dx=\dfrac12\left(x\sqrt{a^2-x^2}+a^2\arcsin\dfrac xa\right)+C\)</span>
+        <span>\(\int\dfrac{dx}{a^2-x^2}=\dfrac1{2a}\ln\left|\dfrac{a+x}{a-x}\right|+C\)</span>
+        <span>\(\int\sec x\,dx=\ln|\sec x+\tan x|+C\)</span>
+      </div>
+      <p>这些公式只要求在对应结构中会查、会用；真正要背熟的是基本积分表和换元公式。</p>
+
+      <h3>5. 第 6 章积分方法树</h3>
+      <ol>
+        <li><strong>先看基本表：</strong>幂、指数、三角、反三角。</li>
+        <li><strong>再拆：</strong>和差、常数因子。</li>
+        <li><strong>复合结构：</strong>第一换元。</li>
+        <li><strong>不同函数相乘：</strong>分部积分。</li>
+        <li><strong>平方和、差、根式：</strong>第二换元。</li>
+        <li><strong>多项式之比：</strong>假分式除法、部分分式。</li>
+        <li><strong>三角有理式：</strong>恒等式优先，万能代换保底。</li>
+      </ol>
+
+      <h3>6. 今日作业</h3>
+      <p><strong>完成 6.3 第 1、2 题指定小题，并回炉第 6 章错题。</strong></p>
+      <p>每题先写“结构识别信号”和“为什么选这个方法”，再开始计算；完成后求导检查。</p>
+
+      <h3>7. 易错点</h3>
+      <ul class="error-list">
+        <li>看到三角函数就立即万能代换，忽略更简单的恒等式。</li>
+        <li>第一换元漏内层导数系数，第二换元漏写 \(dx\) 的变化。</li>
+        <li>根式代换后没有按区间确定三角函数的符号。</li>
+        <li>积分表公式只背形，不检查 \(a\)、系数和绝对值。</li>
+        <li>算完不写 \(+C\)，也不求导检查。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与常用结论</strong>
+        <ul>
+          <li>万能代换是统一处理三角有理式的方法，但优先寻找降次数或凑微分。</li>
+          <li>积分方法没有固定唯一顺序，目标始终是把未知积分化为基本表。</li>
+          <li>复杂积分写完后，求导是最直接的正确性检查。</li>
+        </ul>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>6.3 第 1、2 题指定小题与第 6 章错题。</strong>先独立判断方法，再看答案。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · M7</p>
+        <h2>睡前只看：三类方法的识别信号</h2>
+      </div>
+      <ul>
+        <li>第一换元：内层函数与内层导数同时出现。</li>
+        <li>分部积分：不同类型函数相乘，拆成 \(u\) 与 \(dv\)。</li>
+        <li>第二换元：平方和、平方差或根式，主动令 \(x=\varphi(t)\)。</li>
+        <li>有理分式：假分式先除，真分式因式分解后拆开。</li>
+        <li>三角有理式：恒等式优先，万能代换保底。</li>
+      </ul>
+      <p class="formula-line">\[
+        t=\tan\frac x2,\quad
+        dx=\frac{2dt}{1+t^2}.
+      \]</p>
+
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>\(\int2xe^{x^2}dx\)、\(\int xe^xdx\)、\(\int\sqrt{1-x^2}dx\) 分别用什么？</li>
+        <li>\(\int\dfrac{dx}{1+\cos x}\) 用什么更简单的恒等式？</li>
+        <li>第 6 章所有积分最后共同检查是什么？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① 第一换元、分部积分、第二换元；② \(1+\cos x=2\cos^2(x/2)\)；③ 求导是否还原被积函数，并检查 \(+C\) 与变量。</p>
+      </details>
+
+      <div class="lesson-callout">
+        <strong>个性化抽测 · 把方法讲给别人听</strong>
+        <ol>
+          <li>第一换元、分部、第二换元分别用哪一句白话识别？</li>
+          <li>Lagrange 余项中的 \(\xi\) 是谁保证存在的？</li>
+          <li>常用积分表中的公式为什么可以立即用求导检验？</li>
+        </ol>
+        <details class="answer-details">
+          <summary>做完再展开</summary>
+          <p>① 两样都有、两族相撞、根式和差；② 是 Taylor 定理的 Lagrange 余项形式，\(n=0\) 时退化为中值定理；③ 每个积分公式都等价于“右端求导等于左端被积函数”。</p>
+        </details>
+      </div>
+    `
   }
 };
 

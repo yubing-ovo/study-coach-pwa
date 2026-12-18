@@ -1113,6 +1113,165 @@ const dailyContent = {
         </details>
       </div>
     `
+  },
+  "2026-12-18": {
+    title: "线性变换的定义与运算",
+    focus: [
+      "理解线性变换为什么必须同时保持加法和数乘。",
+      "掌握恒等、数乘、零变换、旋转、投影像等常见例子。",
+      "掌握线性变换的加法、数乘、乘法、逆映射和多项式。"
+    ],
+    mustKnow: "映射 \(T:V\to W\) 是线性变换，当且仅当对所有 \(u,v,k\) 满足 \(T(u+v)=T(u)+T(v)\) 与 \(T(ku)=kT(u)\)。",
+    warning: "只保持加法不够，只保持数乘也不够；平移 \(T(x)=x+a\) 在 \(a\neq0\) 时不是线性变换。",
+    lecture: String.raw`
+      <div class="lesson-lead">
+        <p class="eyebrow">TODAY'S LESSON · HS8</p>
+        <h2>从第六章进入第七章：什么样的映射叫“线性变换”</h2>
+        <p>今天从零开始解释“保持运算”的含义，再把常见的线性变换运算逐条写清。</p>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>本节定义与结论清单</strong>
+        <ul>
+          <li>线性变换定义：同时满足 \(T(u+v)=T(u)+T(v)\) 与 \(T(ku)=kT(u)\)。</li>
+          <li>线性变换保持零向量、负向量和任意线性组合。</li>
+          <li>常见例子：零变换、恒等变换、数乘变换、旋转、投影、矩阵映射。</li>
+          <li>两种运算：\((S+T)(u)=S(u)+T(u)\)，\((ST)(u)=S(T(u))\)。</li>
+          <li>可逆线性变换的逆映射仍是线性变换。</li>
+        </ul>
+      </div>
+
+      <div class="lesson-callout">
+        <strong>个性化回看 · 先复习第六章收口</strong>
+        <ul>
+          <li>直和的核心是分解唯一：交只有零向量，且和为整个空间。</li>
+          <li>同构是“双射 + 保持加法 + 保持数乘”。</li>
+          <li>今天的线性变换保留了“保持加法与数乘”，但不预先要求双射；若同时可逆，就成为线性同构。</li>
+        </ul>
+      </div>
+
+      <h3>1. 什么是线性变换</h3>
+      <p>设 \(T:V\to W\) 是线性空间之间的映射。若</p>
+      <p class="formula-line key">\[
+        T(u+v)=T(u)+T(v),\qquad T(ku)=kT(u),
+      \]</p>
+      <p>就称 \(T\) 为线性变换。</p>
+      <p>白话理解：先在原空间里做加法，再送过去，与先分别送过去再在目标空间里相加，结果相同；数乘也一样。</p>
+
+      <h3>2. 从定义立即推出的性质</h3>
+      <ul>
+        <li>\(T(0)=0\)。</li>
+        <li>\(T(-u)=-T(u)\)。</li>
+        <li>\(T(k_1u_1+\cdots+k_su_s)=k_1T(u_1)+\cdots+k_sT(u_s)\)。</li>
+      </ul>
+      <p>如果先算出 \(T(0)\neq0\)，就可以立刻否定线性性。</p>
+
+      <h3>3. 常见例子与反例</h3>
+      <div class="lesson-table-wrap">
+        <table class="lesson-table">
+          <thead><tr><th>映射</th><th>是否线性</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td>零变换 \(T(u)=0\)</td><td>是</td><td>两边都为 0</td></tr>
+            <tr><td>恒等变换 \(T(u)=u\)</td><td>是</td><td>保持原运算</td></tr>
+            <tr><td>数乘 \(T(u)=ku\)</td><td>是</td><td>由交换律与结合律验证</td></tr>
+            <tr><td>过原点旋转</td><td>是</td><td>先把向量相加再旋转等于分别旋转后相加</td></tr>
+            <tr><td>平移 \(T(u)=u+a,\ a\neq0\)</td><td>不是</td><td>\(T(0)=a\neq0\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. 验证一个映射是否线性</h3>
+      <ol>
+        <li>写清定义域、值域和映射规则。</li>
+        <li>任取 \(u,v\)，计算 \(T(u+v)\) 与 \(T(u)+T(v)\)。</li>
+        <li>任取 \(k,u\)，计算 \(T(ku)\) 与 \(kT(u)\)。</li>
+        <li>等式对所有向量都成立才是线性变换；找一个反例即可否定。</li>
+      </ol>
+
+      <h3>5. 线性变换的运算</h3>
+      <p><strong>加法：</strong>\((S+T)(u)=S(u)+T(u)\)。</p>
+      <p><strong>数乘：</strong>\((kS)(u)=kS(u)\)。</p>
+      <p><strong>乘法/复合：</strong>\((ST)(u)=S(T(u))\)，先做右边的 \(T\)，再做 \(S\)。</p>
+      <p>复合一般不交换：\(ST\) 与 \(TS\) 通常不相等。</p>
+
+      <div class="lesson-callout">
+        <strong>逆变换</strong>
+        <p>若线性变换 \(T\) 是双射，则存在逆映射 \(T^{-1}\)，并且 \(T^{-1}\) 也是线性变换。此时 \(TT^{-1}=T^{-1}T=I\)。</p>
+      </div>
+
+      <h3>6. 线性变换的多项式</h3>
+      <p>对多项式 \(f(x)=a_0+a_1x+\cdots+a_nx^n\)，可定义</p>
+      <p class="formula-line">\[
+        f(T)=a_0I+a_1T+\cdots+a_nT^n.
+      \]</p>
+      <p>这里 \(T^2=T\circ T\)，\(I\) 是恒等变换。</p>
+
+      <h3>7. 今日作业</h3>
+      <p><strong>第七章 §1—§2 相关练习。</strong></p>
+      <p>先判断是否线性，再研究复合、逆与多项式；每道证明都从两条定义等式开始。</p>
+
+      <h3>8. 易错点</h3>
+      <ul class="error-list">
+        <li>只验证 \(T(u+v)=T(u)+T(v)\)，忘记数乘。</li>
+        <li>只取一个具体向量验证就宣布线性。</li>
+        <li>把 \(ST\) 的执行顺序写反；\(ST\) 表示先 \(T\) 后 \(S\)。</li>
+        <li>默认线性变换可逆；双射性必须另查。</li>
+        <li>把平移误认为线性变换。</li>
+      </ul>
+
+      <div class="lesson-callout supplement">
+        <strong>课件补充与常用结论</strong>
+        <ul>
+          <li>线性变换由基向量的像完全决定。</li>
+          <li>可逆线性变换把基送到另一组基。</li>
+          <li>旋转、投影都必须固定原点；带平移的几何变换一般不是线性变换。</li>
+        </ul>
+      </div>
+
+      <h3>现在开始：今日作业</h3>
+      <p><strong>第七章 §1—§2 相关练习。</strong>每题先写两条线性定义等式，再进入运算与计算。</p>
+    `,
+    review: String.raw`
+      <div class="lesson-lead compact">
+        <p class="eyebrow">SLEEP REVIEW · HS8</p>
+        <h2>线性变换：保持加法、保持数乘</h2>
+      </div>
+      <p class="formula-line">\[
+        T(u+v)=T(u)+T(v),\qquad T(ku)=kT(u).
+      \]</p>
+      <p>只要满足这两条，就能推出 \(T(0)=0\)、\(T(-u)=-T(u)\) 以及保持任意线性组合。</p>
+
+      <h3>运算三种</h3>
+      <ul>
+        <li>加法：\((S+T)(u)=S(u)+T(u)\)。</li>
+        <li>数乘：\((kS)(u)=kS(u)\)。</li>
+        <li>复合：\((ST)(u)=S(T(u))\)，先 \(T\) 后 \(S\)。</li>
+      </ul>
+
+      <h3>闭卷自测</h3>
+      <ol>
+        <li>\(T(x)=x+a,\ a\neq0\) 为什么不是线性变换？</li>
+        <li>\(ST\) 的运算顺序是什么？</li>
+        <li>线性变换可逆与它是双射有什么关系？</li>
+      </ol>
+      <details class="answer-details">
+        <summary>做完再展开</summary>
+        <p>① \(T(0)=a\neq0\)；② 先做 \(T\)，再做 \(S\)；③ 线性变换可逆当且仅当它是双射，且逆变换仍是线性变换。</p>
+      </details>
+
+      <div class="lesson-callout">
+        <strong>个性化抽测 · 用第六章检验第七章</strong>
+        <ol>
+          <li>同构比线性变换多了哪两个要求？</li>
+          <li>直和的“交为零”在排除什么情况？</li>
+          <li>怎么证明平移不是线性变换？</li>
+        </ol>
+        <details class="answer-details">
+          <summary>做完再展开</summary>
+          <p>① 还要求单射、满射，也就是双射；② 排除两个子空间存在非零公共向量导致分解不唯一；③ 直接指出 \(T(0)\neq0\)。</p>
+        </details>
+      </div>
+    `
   }
 };
 
